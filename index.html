@@ -1,0 +1,3951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Questionnaire Pro | insights3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --primary: #0F172A;
+            --secondary: #1E293B;
+            --accent: #6366F1;
+            --accent-light: #818CF8;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+            --surface: #FFFFFF;
+            --surface-alt: #F8FAFC;
+            --text: #334155;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --success: #10B981;
+            --india: #FF6B35;
+            --ksa: #059669;
+            --usa: #3B82F6;
+            --germany: #DC2626;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--surface-alt);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-2);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px var(--accent-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+        }
+
+        .logo-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .brand-text h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .brand-text h1 span {
+            color: var(--accent-light);
+        }
+
+        .brand-text .tagline {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .company-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.08);
+            padding: 10px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .company-badge img {
+            height: 24px;
+        }
+
+        .company-badge span {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .company-badge .developed-by {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.7rem;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            background: var(--primary);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tab-nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tab-nav-inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            padding: 16px 28px;
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.6);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px 3px 0 0;
+            transition: width 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            color: white;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .tab-btn.active {
+            color: white;
+        }
+
+        .tab-btn.active::after {
+            width: 60%;
+        }
+
+        .tab-btn .flag {
+            font-size: 1.2rem;
+        }
+
+        .tab-btn.intro-tab {
+            border-radius: 8px 8px 0 0;
+            margin-right: 4px;
+        }
+
+        .tab-btn.intro-tab.active {
+            background: linear-gradient(135deg, var(--accent) 0%, #7C3AED 100%);
+            color: white;
+        }
+
+        .tab-btn.intro-tab::after {
+            display: none;
+        }
+
+        /* Country-specific tab colors */
+        .tab-btn[data-country="india"].active { border-bottom-color: var(--india); }
+        .tab-btn[data-country="india"].active::after { background: var(--india); }
+        .tab-btn[data-country="ksa"].active { border-bottom-color: var(--ksa); }
+        .tab-btn[data-country="ksa"].active::after { background: var(--ksa); }
+        .tab-btn[data-country="usa"].active { border-bottom-color: var(--usa); }
+        .tab-btn[data-country="usa"].active::after { background: var(--usa); }
+        .tab-btn[data-country="germany"].active { border-bottom-color: var(--germany); }
+        .tab-btn[data-country="germany"].active::after { background: var(--germany); }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Introduction Tab */
+        .intro-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .intro-hero {
+            background: var(--gradient-2);
+            border-radius: 24px;
+            padding: 60px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .intro-hero h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .intro-hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-light);
+            font-weight: 500;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .intro-hero p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            max-width: 800px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent) 0%, #7C3AED 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .specs-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+
+        .specs-section h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .specs-section h3::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .spec-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .spec-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .spec-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .countries-preview {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .country-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--surface-alt);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+        }
+
+        .country-chip .flag {
+            font-size: 1.1rem;
+        }
+
+        /* Questionnaire Content Styling */
+        .questionnaire-container {
+            background: white;
+            border-radius: 16px;
+            padding: 50px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+        }
+
+        .country-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .country-flag-large {
+            font-size: 3rem;
+        }
+
+        .country-info h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .country-info .country-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Markdown Content Overrides */
+        .questionnaire-content h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .questionnaire-content h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .questionnaire-content h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, var(--surface-alt) 0%, #EEF2FF 100%);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .questionnaire-content p {
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .questionnaire-content strong {
+            color: var(--primary);
+        }
+
+        .questionnaire-content ol, 
+        .questionnaire-content ul {
+            margin: 15px 0 20px 25px;
+        }
+
+        .questionnaire-content li {
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .questionnaire-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .questionnaire-content th {
+            background: var(--primary);
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .questionnaire-content td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .questionnaire-content tr:nth-child(even) {
+            background: var(--surface-alt);
+        }
+
+        .questionnaire-content tr:hover {
+            background: #EEF2FF;
+        }
+
+        .questionnaire-content blockquote {
+            background: linear-gradient(135deg, #EEF2FF 0%, #F0FDF4 100%);
+            border-left: 4px solid var(--accent);
+            padding: 20px 25px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+            font-size: 0.9rem;
+        }
+
+        .questionnaire-content blockquote strong {
+            color: var(--accent);
+        }
+
+        .questionnaire-content blockquote ul {
+            margin: 10px 0 0 20px;
+        }
+
+        .questionnaire-content blockquote li {
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 15px 20px;
+            }
+
+            .brand-text h1 {
+                font-size: 1.3rem;
+            }
+
+            .company-badge {
+                display: none;
+            }
+
+            .tab-nav-inner {
+                padding: 0 15px;
+            }
+
+            .tab-btn {
+                padding: 14px 18px;
+                font-size: 0.85rem;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .intro-hero {
+                padding: 35px 25px;
+            }
+
+            .intro-hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .questionnaire-container {
+                padding: 25px;
+            }
+
+            .questionnaire-content h3 {
+                padding: 12px 15px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .header, .tab-nav, .footer {
+                display: none;
+            }
+
+            .tab-content {
+                display: block !important;
+            }
+
+            .questionnaire-container {
+                box-shadow: none;
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>AI Questionnaire <span>Pro</span></h1>
+                    <div class="tagline">Intelligent Survey Generation</div>
+                </div>
+            </div>
+            <div class="company-badge">
+                <div>
+                    <div class="developed-by">developed by</div>
+                    <span><strong>insights3D</strong></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <div class="tab-nav-inner">
+                <button class="tab-btn intro-tab active" data-tab="intro">
+                    <span>✨</span> Introduction
+                </button>
+                <button class="tab-btn" data-tab="india" data-country="india">
+                    <span class="flag">🇮🇳</span> India
+                </button>
+                <button class="tab-btn" data-tab="ksa" data-country="ksa">
+                    <span class="flag">🇸🇦</span> Saudi Arabia (KSA)
+                </button>
+                <button class="tab-btn" data-tab="usa" data-country="usa">
+                    <span class="flag">🇺🇸</span> USA
+                </button>
+                <button class="tab-btn" data-tab="germany" data-country="germany">
+                    <span class="flag">🇩🇪</span> Germany
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Introduction Tab -->
+        <section class="tab-content active" id="intro">
+            <div class="intro-container">
+                <div class="intro-hero">
+                    <h2>AI-Powered Questionnaire Generation</h2>
+                    <div class="subtitle">Data-Driven. Digital. Decoded by AI.</div>
+                    <p>
+                        We have developed an intelligent AI-powered questionnaire generation tool that takes into account 
+                        the current happenings in the category for the specific country and incorporates that into the questionnaire. 
+                        It is conversationally driven, capturing the latest trends and market dynamics in real-time. This approach 
+                        is more in-moment compared to using legacy questionnaires. The questionnaire also provides <strong>'Researcher Notes'</strong> 
+                        which help researchers understand the kind of insights and KPIs that can be derived from each particular question. 
+                        In addition, it includes built-in fraudulent checks to ensure data quality.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+                        </div>
+                        <h3>Real-Time Market Context</h3>
+                        <p>Incorporates current market trends, cultural insights, and category-specific developments for each country in real-time.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <h3>Conversational Design</h3>
+                        <p>AI-driven conversational approach ensures questionnaires feel natural and capture authentic consumer responses.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+                        </div>
+                        <h3>KPI & Analysis Mapping</h3>
+                        <p>Each question includes analysis guidance and KPIs that can be tracked, ensuring actionable insights from responses.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3>Built-in Fraud Checks</h3>
+                        <p>Integrated quality controls and attention checks to ensure data integrity and identify inattentive respondents.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        </div>
+                        <h3>Complete Coverage</h3>
+                        <p>Ensures no critical information areas are missed, providing comprehensive questionnaires that maximize research ROI.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <h3>Country-Specific Localization</h3>
+                        <p>Tailored questions reflecting local brands, channels, cultural nuances, and market conditions for each geography.</p>
+                    </div>
+                </div>
+
+                <div class="specs-section">
+                    <h3>Sample Questionnaire Specifications</h3>
+                    <div class="spec-grid">
+                        <div class="spec-item">
+                            <div class="spec-label">Objective</div>
+                            <div class="spec-value">Usage & Awareness on tea consumption. Purchase journey. Competitor landscape. Motivations and barriers. Occasions.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Target Group</div>
+                            <div class="spec-value">Males and Females, Age 18-55 years</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Countries</div>
+                            <div class="countries-preview">
+                                <span class="country-chip"><span class="flag">🇮🇳</span> India</span>
+                                <span class="country-chip"><span class="flag">🇸🇦</span> Saudi Arabia</span>
+                                <span class="country-chip"><span class="flag">🇺🇸</span> USA</span>
+                                <span class="country-chip"><span class="flag">🇩🇪</span> Germany</span>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Estimated LOI</div>
+                            <div class="spec-value">20 Minutes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- India Tab -->
+        <section class="tab-content" id="india">
+            <div class="questionnaire-container">
+                <div class="country-header">
+                    <span class="country-flag-large">🇮🇳</span>
+                    <div class="country-info">
+                        <h2>India Questionnaire</h2>
+                        <div class="country-subtitle">Tea Usage & Awareness Study - Indian Market</div>
+                    </div>
+                </div>
+                <div class="questionnaire-content" id="india-content">
+                    <div class="loading">Rendering questionnaire...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KSA Tab -->
+        <section class="tab-content" id="ksa">
+            <div class="questionnaire-container">
+                <div class="country-header">
+                    <span class="country-flag-large">🇸🇦</span>
+                    <div class="country-info">
+                        <h2>Saudi Arabia (KSA) Questionnaire</h2>
+                        <div class="country-subtitle">Tea Consumption & Purchase Habits - KSA Market</div>
+                    </div>
+                </div>
+                <div class="questionnaire-content" id="ksa-content">
+                    <div class="loading">Rendering questionnaire...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- USA Tab -->
+        <section class="tab-content" id="usa">
+            <div class="questionnaire-container">
+                <div class="country-header">
+                    <span class="country-flag-large">🇺🇸</span>
+                    <div class="country-info">
+                        <h2>USA Questionnaire</h2>
+                        <div class="country-subtitle">U&A and Purchase Journey - US Market</div>
+                    </div>
+                </div>
+                <div class="questionnaire-content" id="usa-content">
+                    <div class="loading">Rendering questionnaire...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Germany Tab -->
+        <section class="tab-content" id="germany">
+            <div class="questionnaire-container">
+                <div class="country-header">
+                    <span class="country-flag-large">🇩🇪</span>
+                    <div class="country-info">
+                        <h2>Germany Questionnaire</h2>
+                        <div class="country-subtitle">Tea Usage & Awareness - German Market</div>
+                    </div>
+                </div>
+                <div class="questionnaire-content" id="germany-content">
+                    <div class="loading">Rendering questionnaire...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><strong>AI Questionnaire Pro</strong> developed by <a href="#">insights3D</a> | Data-Driven. Digital. Decoded by AI.</p>
+        <p style="margin-top: 10px;">Contact <a href="mailto:aneesh@insights3d.com">aneesh@insights3d.com</a> to get free access to the tool</p>
+    </footer>
+
+    <script>
+        // Questionnaire Markdown Content
+        const questionnaireData = {
+            india: `# Quantitative Market Research Questionnaire: Tea Usage & Awareness (India)
+
+**Survey Title:** India Tea Consumption & Purchase Habits Survey
+**Methodology:** Online Quantitative
+**Target Audience:** Males & Females, 18-55 years, India
+**LOI:** 20 Minutes
+
+---
+
+### **INTRODUCTION**
+
+"Thank you for participating in this survey. It will not take more than 20 minutes. Your input is critical and please give your unbiased view. Please take time to think through before answering."
+
+---
+
+### **SECTION 1: SCREENING & DEMOGRAPHICS**
+
+**Q1. [Single Select]**
+Please select your gender.
+1. Male
+2. Female
+3. Non-binary / Prefer not to say
+
+> **Researcher Note:**
+> *   **Analysis:** Demographic Profiling.
+> *   **Logic:** None.
+> *   **Action:** Ensure sample balance.
+
+**Q2. [Single Select]**
+Please select your age group.
+1. Under 18 [TERMINATE]
+2. 18 – 24 years
+3. 25 – 34 years
+4. 35 – 44 years
+5. 45 – 55 years
+6. Above 55 years [TERMINATE]
+
+> **Researcher Note:**
+> *   **Analysis:** Age Segmentation.
+> *   **Logic:** Terminate if <18 or >55.
+> *   **Action:** Target Audience Validation.
+
+**Q3. [Single Select]**
+Which city do you currently reside in?
+1. Mumbai
+2. Delhi NCR
+3. Bangalore
+4. Kolkata
+5. Chennai
+6. Hyderabad
+7. Pune
+8. Ahmedabad
+9. Other Tier 1 City
+10. Tier 2 City
+11. Tier 3 City / Rural
+
+> **Researcher Note:**
+> *   **Analysis:** Geographic heat mapping.
+> *   **Logic:** None.
+> *   **Action:** Regional strategy planning.
+
+**Q4. [Single Select]**
+Please select the occupation of the chief wage earner in your household to help us classify your socio-economic group (SEC).
+1. Senior Management / Professional / Business Owner
+2. Middle Management / Shop Owner
+3. Clerical / Salesman / Skilled Worker
+4. Unskilled Worker / Farmer
+5. Student / Unemployed / Retired
+
+> **Researcher Note:**
+> *   **Analysis:** SEC Classification (NCCS proxy).
+> *   **Logic:** None.
+> *   **Action:** Purchasing power assessment.
+
+**Q5. [Single Select]**
+Do you or does any member of your immediate family work in any of the following industries?
+1. Advertising / Market Research
+2. Journalism / Media
+3. Manufacturing / Retailing of Beverages (Tea/Coffee)
+4. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Quality Control.
+> *   **Logic:** Terminate if 1, 2, or 3 selected.
+> *   **Action:** Exclude industry insiders.
+
+**Q6. [Multi Select]**
+Which of the following beverages have you consumed in the past 1 month?
+1. Coffee
+2. Carbonated Soft Drinks
+3. Fruit Juices
+4. Packaged/Branded Tea
+5. Local Unbranded / Loose Tea
+6. Milk / Health Drinks
+7. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Category Penetration.
+> *   **Logic:** **TERMINATE** if Option 5 (Local Unbranded/Loose Tea) is selected (per strict user instruction). Terminate if Option 4 is NOT selected.
+> *   **Action:** Ensure respondent is a branded tea user and screens out loose tea users.
+
+**Q7. [Single Select]**
+How often do you consume tea?
+1. More than 3 times a day
+2. 2-3 times a day
+3. Once a day
+4. 3-4 times a week
+5. Less often
+6. Never [TERMINATE]
+
+> **Researcher Note:**
+> *   **Analysis:** Frequency segmentation (Heavy/Medium/Light).
+> *   **Logic:** Terminate if Never.
+> *   **Action:** Define usage frequency.
+
+---
+
+### **SECTION 2: BRAND FUNNEL**
+
+**Q8. [Open End]**
+When you think of Tea brands, which brands come to your mind first? Please list as many as you can.
+*[FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).*
+
+> **Researcher Note:**
+> *   **Analysis:** Top of Mind (TOM) & Spontaneous Awareness.
+> *   **Logic:** None.
+> *   **Action:** Gauge brand saliency.
+
+**Q9. [Multi Select]**
+Which of the following Tea brands have you heard of? (Select all that apply)
+1. Tata Tea Premium
+2. Tata Tea Gold
+3. Brooke Bond Red Label
+4. Brooke Bond Taj Mahal
+5. Wagh Bakri
+6. Lipton (Green/Darjeeling)
+7. Tetley
+8. Society Tea
+9. Organic India
+10. Girnar
+11. Marvel Tea
+12. **[New Brand]** 1868 by Tata (or similar recent premium launch)
+13. Others (specify)
+14. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Aided Awareness.
+> *   **Logic:** Rotate brands 1-12. Anchor 13 & 14.
+> *   **Action:** Measure brand visibility.
+
+**Q10. [Multi Select]**
+Which of these brands have you **ever consumed**?
+*(Ask only for brands aware of in Q9)*
+1. Tata Tea Premium
+2. Tata Tea Gold
+3. Brooke Bond Red Label
+4. Brooke Bond Taj Mahal
+5. Wagh Bakri
+6. Lipton
+7. Tetley
+8. Society Tea
+9. Organic India
+10. Girnar
+11. Marvel Tea
+12. 1868 by Tata
+13. Others (specify)
+14. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Trial Rate / Conversion from Awareness to Trial.
+> *   **Logic:** Show only brands selected in Q9.
+> *   **Action:** Assess trial effectiveness.
+
+**Q11. [Single Select]**
+Which one brand do you consume **most often** currently?
+*(Ask only for brands used in Q10)*
+1. Tata Tea Premium
+2. Tata Tea Gold
+3. Brooke Bond Red Label
+4. Brooke Bond Taj Mahal
+5. Wagh Bakri
+6. Lipton
+7. Tetley
+8. Society Tea
+9. Organic India
+10. Girnar
+11. Marvel Tea
+12. 1868 by Tata
+13. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Market Share / Brand Loyalty.
+> *   **Logic:** Show only brands selected in Q10.
+> *   **Action:** Determine core brand preference.
+
+**Q12. [Multi Select]**
+Apart from your most often used brand, which other brands would you **consider purchasing** in the future?
+*(Ask for all brands aware of in Q9, excluding the one selected in Q11)*
+[List from Q9]
+
+> **Researcher Note:**
+> *   **Analysis:** Consideration Set.
+> *   **Logic:** Exclude answer from Q11.
+> *   **Action:** Identify potential switchers.
+
+---
+
+### **SECTION 3: PURCHASE JOURNEY & HABITS**
+
+**Q13. [Single Select]**
+What is the primary form of tea you consume at home?
+1. Dust Tea (Strong, for boiling)
+2. Leaf Tea (Aromatic, for boiling)
+3. Tea Bags (Dip tea)
+4. Green Tea / Herbal Infusions
+5. Premix / Instant Tea
+
+> **Researcher Note:**
+> *   **Analysis:** Product Format Preference.
+> *   **Logic:** None.
+> *   **Action:** Product portfolio alignment.
+
+**Q14. [Single Select]**
+Who is the primary decision-maker for the brand of tea purchased in your household?
+1. Myself
+2. Spouse
+3. Parents / Elders
+4. Joint Decision
+5. House help / Cook
+
+> **Researcher Note:**
+> *   **Analysis:** Decision Making Unit (DMU).
+> *   **Logic:** None.
+> *   **Action:** Targeting strategy (Shopper vs. Consumer).
+
+**Q15. [Single Select]**
+Where do you primarily purchase your tea from?
+1. Local Kirana Store (General Trade)
+2. Supermarket / Hypermarket (Modern Trade)
+3. E-commerce (Amazon, BigBasket, Flipkart)
+4. **[Innovation Insight]** Quick Commerce Apps (Blinkit, Zepto, Swiggy Instamart)
+5. Tea Specialty Stores
+
+> **Researcher Note:**
+> *   **Analysis:** Channel Distribution Strategy.
+> *   **Logic:** None.
+> *   **Action:** Channel optimization.
+
+**Q16. [Single Select]**
+What pack size do you usually buy?
+1. Sachets / Small packs (<100g)
+2. 250g
+3. 500g
+4. 1kg or more
+5. Box of Tea Bags (25/50/100 dips)
+
+> **Researcher Note:**
+> *   **Analysis:** SKU Strategy.
+> *   **Logic:** None.
+> *   **Action:** Pricing and packaging strategy.
+
+**Q17. [Multi Select]**
+What triggers you to buy a new pack of tea?
+1. Ran out of stock
+2. Saw a discount/promotion
+3. Wanted to try a new flavor
+4. Saw an advertisement
+5. **[Disruption Insight]** My usual brand was not available due to supply issues
+6. Recommendation from friends/family
+
+> **Researcher Note:**
+> *   **Analysis:** Purchase Triggers.
+> *   **Logic:** None.
+> *   **Action:** Promotional planning.
+
+**Q18. [Grid - Single Select]**
+**Scale:** 1 = Never, 2 = Rarely, 3 = Sometimes, 4 = Often, 5 = Always.
+How do you prepare your tea?
+
+| Preparation Method | 1 | 2 | 3 | 4 | 5 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Boil water, add tea leaves, then milk & sugar (Traditional Chai) | O | O | O | O | O |
+| Boil milk, add tea leaves & sugar directly | O | O | O | O | O |
+| Dip tea bag in hot water/milk | O | O | O | O | O |
+| Brew without milk (Black/Green) | O | O | O | O | O |
+| Add spices (Ginger, Cardamom, Masala) manually | O | O | O | O | O |
+| Use a tea vending machine | O | O | O | O | O |
+| **[Innovation Insight]** Use a Smart Tea Maker/Brewer | O | O | O | O | O |
+| Overall Complexity of Preparation | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Usage Behavior / Rituals.
+> *   **Logic:** None.
+> *   **Action:** Product formulation (e.g., Masala premix).
+
+**Q19. [Single Select]**
+Have you switched your tea brand in the last 6 months?
+1. Yes
+2. No
+
+> **Researcher Note:**
+> *   **Analysis:** Churn Rate.
+> *   **Logic:** None.
+> *   **Action:** Retention strategy.
+
+**Q20. [Single Select]**
+*(Ask if Yes in Q19)* What was the main reason for switching?
+1. Price increase of previous brand **[Market Policy Change]**
+2. Quality deterioration of previous brand
+3. Better taste in new brand
+4. Better offer/scheme
+5. Health concerns/ingredients
+6. Wanted to support a sustainable/ethical brand **[Cultural Insight]**
+
+> **Researcher Note:**
+> *   **Analysis:** Driver of Churn.
+> *   **Logic:** Ask if Q19=1.
+> *   **Action:** Address competitive threats.
+
+---
+
+### **SECTION 4: WORKPLACE & OUT OF HOME CONSUMPTION (Context Specific)**
+
+**Q21. [Single Select]**
+Do you consume tea at your workplace/office?
+1. Yes
+2. No (Skip to Q26)
+3. I do not work / Work from home (Skip to Q26)
+
+> **Researcher Note:**
+> *   **Analysis:** OOH Penetration.
+> *   **Logic:** Skip logic applied.
+> *   **Action:** B2B vs B2C strategy.
+
+**Q22. [Multi Select]**
+Where do you source your tea from while at work?
+1. Office Pantry / Canteen (made by staff)
+2. Office Vending Machine (Premix)
+3. Tea Stall / "Tapri" / Chai Wallah near office
+4. Order online (Chai Point / Chaayos)
+5. Bring from home in flask
+6. Keep my own tea bags/sachets at desk
+
+> **Researcher Note:**
+> *   **Analysis:** Source of Consumption.
+> *   **Logic:** None.
+> *   **Action:** Vending vs. Retail strategy.
+
+**Q23. [Single Select]**
+On average, how many cups of tea do you consume **during work hours**?
+1. 1 cup
+2. 2-3 cups
+3. 4-5 cups
+4. More than 5 cups
+
+> **Researcher Note:**
+> *   **Analysis:** Volume Estimation.
+> *   **Logic:** None.
+> *   **Action:** Volume forecasting.
+
+**Q24. [Grid - Single Select]**
+**Scale:** 1 = Very Dissatisfied, 2 = Dissatisfied, 3 = Neutral, 4 = Satisfied, 5 = Very Satisfied.
+Please rate your satisfaction with the tea available at your workplace sources.
+
+| Source | 1 | 2 | 3 | 4 | 5 | N/A |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Office Vending Machine Taste | O | O | O | O | O | O |
+| Office Vending Machine Hygiene | O | O | O | O | O | O |
+| Tea Stall / Tapri Taste | O | O | O | O | O | O |
+| Tea Stall / Tapri Hygiene | O | O | O | O | O | O |
+| Cost/Value for money (Stall/Shop) | O | O | O | O | O | O |
+| Variety of options available | O | O | O | O | O | O |
+| Sugar levels (Ability to control) | O | O | O | O | O | O |
+| Overall Satisfaction with Work Tea | O | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Gap Analysis (OOH).
+> *   **Logic:** None.
+> *   **Action:** Identify pain points in B2B/OOH.
+
+**Q25. [Open End]**
+What is the one thing you dislike most about the tea you get at your workplace or the tea stall near your office?
+*[FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).*
+
+> **Researcher Note:**
+> *   **Analysis:** Qualitative Pain Points.
+> *   **Logic:** None.
+> *   **Action:** Product/Service improvement.
+
+---
+
+### **SECTION 5: MOTIVATIONS & NEEDS**
+
+**Q26. [Multi Select]**
+On which occasions do you typically consume tea?
+1. First thing in the morning (Bed tea)
+2. With breakfast
+3. Evening snack time
+4. When guests visit
+5. When feeling stressed/tired (Energy boost)
+6. When sick (Cold/Cough)
+7. Late night study/work
+
+> **Researcher Note:**
+> *   **Analysis:** Occasion Segmentation.
+> *   **Logic:** None.
+> *   **Action:** Occasion-based marketing.
+
+**Q27. [Grid - Single Select]**
+**Scale:** 1 = Not at all Important, 2 = Somewhat Unimportant, 3 = Neutral, 4 = Important, 5 = Very Important.
+How important are the following attributes when choosing a tea brand?
+
+| Attribute | 1 | 2 | 3 | 4 | 5 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Strong Taste (Kadak) | O | O | O | O | O |
+| Rich Color (Laal Rang) | O | O | O | O | O |
+| Aroma / Fragrance | O | O | O | O | O |
+| Price / Discounts | O | O | O | O | O |
+| Natural Ingredients / No Chemicals | O | O | O | O | O |
+| Brand Trust / Reputation | O | O | O | O | O |
+| Eco-friendly Packaging **[Innovation Insight]** | O | O | O | O | O |
+| Overall Quality | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Key Driver Analysis.
+> *   **Logic:** None.
+> *   **Action:** Product claim prioritization.
+
+**Q28. [Single Select]**
+Which statement best describes your attitude towards **Local Unbranded Tea** vs **Branded Packet Tea**?
+1. I prefer Branded because it is cleaner/hygienic.
+2. I prefer Branded because the taste is consistent.
+3. I used to buy loose tea, but switched to branded recently.
+4. I strictly avoid loose tea due to adulteration fears.
+5. Branded tea is a status symbol for guests.
+
+> **Researcher Note:**
+> *   **Analysis:** Category Drivers.
+> *   **Logic:** None.
+> *   **Action:** Communication strategy against unorganized sector.
+
+**Q29. [Single Select]**
+**[Reputation Risk]** How concerned are you about recent news regarding pesticides or artificial colors in some tea brands?
+1. Extremely Concerned – I stopped buying those brands
+2. Concerned – I check labels more carefully
+3. Neutral – I haven't heard much
+4. Not Concerned – I trust my brand completely
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Safety/Risk.
+> *   **Logic:** None.
+> *   **Action:** Crisis management / Trust building.
+
+**Q30. [Single Select]**
+**[Market Policy Change]** If the price of your favorite tea brand increases by 10%, what would you do?
+1. Continue buying the same brand
+2. Buy the same brand but less frequently
+3. Switch to a cheaper brand
+4. Switch to a smaller pack size of the same brand
+
+> **Researcher Note:**
+> *   **Analysis:** Price Elasticity.
+> *   **Logic:** None.
+> *   **Action:** Pricing strategy.
+
+**Q31. [Multi Select]**
+What health benefits do you look for in tea?
+1. Immunity boosting (Tulsi/Ginger)
+2. Digestion aid
+3. Weight loss
+4. Stress relief / Calming
+5. Heart health
+6. None, I drink it only for taste
+
+> **Researcher Note:**
+> *   **Analysis:** Functional Benefits.
+> *   **Logic:** None.
+> *   **Action:** Wellness positioning.
+
+**Q32. [Single Select]**
+**[Cultural Insight]** How do you view data privacy when brands ask for your feedback or details in exchange for coupons?
+1. I am happy to share if I get a discount
+2. I am hesitant but might share
+3. I never share personal details
+4. I don't care about privacy
+
+> **Researcher Note:**
+> *   **Analysis:** Data Privacy Attitude.
+> *   **Logic:** None.
+> *   **Action:** Loyalty program design.
+
+**Q33. [Open End]**
+Describe your "Perfect Cup of Tea" in your own words. What does it look, smell, and taste like?
+*[FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).*
+
+> **Researcher Note:**
+> *   **Analysis:** Sensory Profiling.
+> *   **Logic:** None.
+> *   **Action:** R&D guidance.
+
+---
+
+### **SECTION 6: COMPETITOR LANDSCAPE**
+
+**Q34. [Grid - Single Select]**
+**Scale:** 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree.
+Please rate **[INSERT BRAND MOST OFTEN USED FROM Q11]** on the following statements.
+
+| Statement | 1 | 2 | 3 | 4 | 5 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| It gives me the perfect wake-up kick | O | O | O | O | O |
+| It has a consistent taste every time | O | O | O | O | O |
+| It is good value for money | O | O | O | O | O |
+| It is a brand for people like me | O | O | O | O | O |
+| It uses high-quality leaves | O | O | O | O | O |
+| It is widely available where I shop | O | O | O | O | O |
+| It is an innovative brand | O | O | O | O | O |
+| Overall Satisfaction with this brand | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Image Profiling.
+> *   **Logic:** Pipe in MOU Brand from Q11.
+> *   **Action:** Brand health tracking.
+
+**Q35. [Single Select]**
+Which brand do you perceive as the most "Premium" in the market?
+1. Tata Tea Gold
+2. Brooke Bond Taj Mahal
+3. Society Tea
+4. Tetley
+5. Twinings
+6. Organic India
+7. Others
+8. None
+
+> **Researcher Note:**
+> *   **Analysis:** Premium Perception.
+> *   **Logic:** None.
+> *   **Action:** Premiumization strategy.
+
+**Q36. [Single Select]**
+Which brand do you associate most with "Health & Wellness"?
+1. Lipton Green Tea
+2. Tetley Green Tea
+3. Organic India
+4. Girnar Detox
+5. Red Label Natural Care
+6. Tata Tea Tulsi
+7. Others
+8. None
+
+> **Researcher Note:**
+> *   **Analysis:** Category Association.
+> *   **Logic:** None.
+> *   **Action:** Health platform positioning.
+
+**Q37. [Single Select]**
+Which brand do you think has the best advertising currently?
+1. Tata Tea (Jaago Re)
+2. Red Label (Swad Apnepan Ka)
+3. Taj Mahal (Wah Taj)
+4. Wagh Bakri
+5. Lipton
+6. Others
+7. None
+
+> **Researcher Note:**
+> *   **Analysis:** Ad Recall/Impact.
+> *   **Logic:** None.
+> *   **Action:** Media spend efficiency.
+
+**Q38. [Grid - Single Select]**
+**Scale:** 1 = Very Poor, 2 = Poor, 3 = Fair, 4 = Good, 5 = Excellent.
+How would you rate the major players on "Sustainability & Ethics"?
+
+| Brand | 1 | 2 | 3 | 4 | 5 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Tata Tea | O | O | O | O | O |
+| Brooke Bond (HUL) | O | O | O | O | O |
+| Wagh Bakri | O | O | O | O | O |
+| Organic India | O | O | O | O | O |
+| Society Tea | O | O | O | O | O |
+| Tetley | O | O | O | O | O |
+| Lipton | O | O | O | O | O |
+| Overall Industry Performance | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** ESG Perception.
+> *   **Logic:** None.
+> *   **Action:** CSR communication.
+
+---
+
+### **SECTION 7: INNOVATION CONCEPTS**
+
+**Q39. [Single Select]**
+**[Innovation Insight]** Would you be interested in a "Smart Tea Subscription" where an AI predicts when you run out of tea and auto-orders it for you?
+1. Yes, definitely
+2. Maybe
+3. No, I prefer buying manually
+
+> **Researcher Note:**
+> *   **Analysis:** Tech Adoption.
+> *   **Logic:** None.
+> *   **Action:** D2C Tech integration.
+
+**Q40. [Grid - Single Select]**
+**Scale:** 1 = Dislike a lot, 2 = Dislike somewhat, 3 = Neutral, 4 = Like somewhat, 5 = Like a lot.
+Please rate the following New Product Concepts.
+
+**Concept A:** "Instant Masala Chai Premix with 50% less sugar but same taste."
+**Concept B:** "Cold Brew Tea Bags meant for making Iced Tea in 5 minutes."
+
+| Concept | 1 | 2 | 3 | 4 | 5 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Concept A (Low Sugar Masala Chai) | O | O | O | O | O |
+| Concept B (Cold Brew Iced Tea) | O | O | O | O | O |
+| Concept C (Tea fortified with Vitamins) | O | O | O | O | O |
+| Concept D (Single Origin Estate Tea) | O | O | O | O | O |
+| Concept E (Tea with edible glitter for parties) | O | O | O | O | O |
+| Concept F (Caffeine-free Chai) | O | O | O | O | O |
+| Concept G (Probiotic Tea for Gut Health) | O | O | O | O | O |
+| Overall Appeal of these ideas | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Concept Screening.
+> *   **Logic:** None.
+> *   **Action:** Innovation pipeline.
+
+**Q41. [Single Select]**
+How likely are you to purchase **Concept A** (Low Sugar Masala Chai) if it was available today?
+1. Definitely would buy
+2. Probably would buy
+3. Might or might not buy
+4. Probably would not buy
+5. Definitely would not buy
+
+> **Researcher Note:**
+> *   **Analysis:** Purchase Intent (Top 2 Box).
+> *   **Logic:** None.
+> *   **Action:** Volume forecasting for Concept A.
+
+**Q42. [Single Select]**
+How likely are you to purchase **Concept B** (Cold Brew Iced Tea) if it was available today?
+1. Definitely would buy
+2. Probably would buy
+3. Might or might not buy
+4. Probably would not buy
+5. Definitely would not buy
+
+> **Researcher Note:**
+> *   **Analysis:** Purchase Intent (Top 2 Box).
+> *   **Logic:** None.
+> *   **Action:** Volume forecasting for Concept B.
+
+**Q43. [Open End]**
+What improvements would you suggest for **Concept A** (Low Sugar Masala Chai) to make it more appealing to you?
+*[FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).*
+
+> **Researcher Note:**
+> *   **Analysis:** Product refinement.
+> *   **Logic:** Ask if Q41 is not "Definitely would buy".
+> *   **Action:** R&D feedback.
+
+**Q44. [Single Select]**
+**[MANDATORY PREFERENCE]** Considering all the concepts you just saw, which **one** did you like the BEST?
+1. Concept A (Low Sugar Masala Chai)
+2. Concept B (Cold Brew Iced Tea)
+3. Concept C (Tea fortified with Vitamins)
+4. Concept D (Single Origin Estate Tea)
+5. Concept E (Tea with edible glitter)
+6. Concept F (Caffeine-free Chai)
+7. Concept G (Probiotic Tea)
+8. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Winning Concept Identification.
+> *   **Logic:** None.
+> *   **Action:** Prioritize launch.
+
+---
+
+### **SECTION 8: PSYCHOGRAPHICS & MEDIA**
+
+**Q45. [Grid - Single Select]**
+**Scale:** 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree.
+Please indicate how much you agree with the following statements about yourself.
+
+| Statement | 1 | 2 | 3 | 4 | 5 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| I love trying new food and beverages | O | O | O | O | O |
+| I am willing to pay more for eco-friendly products | O | O | O | O | O |
+| I usually stick to brands I know and trust | O | O | O | O | O |
+| I am very health conscious | O | O | O | O | O |
+| Tea is more than a drink, it is a ritual for me | O | O | O | O | O |
+| I prefer supporting local Indian brands over MNCs | O | O | O | O | O |
+| I rely on online reviews before buying new products | O | O | O | O | O |
+| Overall satisfaction with my lifestyle | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Psychographic Segmentation.
+> *   **Logic:** None.
+> *   **Action:** Persona building.
+
+**Q46. [Single Select]**
+**[Market Policy Change]** With rising inflation, which expense are you most likely to cut down on?
+1. Entertainment / Movies
+2. Expensive Food / Dining out
+3. Daily essentials (like Tea/Milk)
+4. Travel / Vacations
+5. Electronic gadgets
+
+> **Researcher Note:**
+> *   **Analysis:** Share of Wallet resilience.
+> *   **Logic:** None.
+> *   **Action:** Pricing resilience check.
+
+**Q47. [Multi Select]**
+Which social media platforms do you use daily?
+1. Instagram
+2. Facebook
+3. YouTube
+4. WhatsApp
+5. Twitter (X)
+6. LinkedIn
+7. Snapchat
+8. None
+
+> **Researcher Note:**
+> *   **Analysis:** Media Touchpoints.
+> *   **Logic:** None.
+> *   **Action:** Digital ad targeting.
+
+**Q48. [Single Select]**
+Do you follow any Food Bloggers or Influencers for beverage recommendations?
+1. Yes
+2. No
+
+> **Researcher Note:**
+> *   **Analysis:** Influencer Marketing Potential.
+> *   **Logic:** None.
+> *   **Action:** Influencer strategy.
+
+---
+
+### **SECTION 9: CLASSIFICATION & CLOSING**
+
+**Q49. [Single Select]**
+Please indicate your monthly household income (MHI).
+1. Less than ₹20,000
+2. ₹20,001 - ₹50,000
+3. ₹50,001 - ₹1,00,000
+4. ₹1,00,001 - ₹2,00,000
+5. Above ₹2,00,000
+6. Prefer not to say
+
+> **Researcher Note:**
+> *   **Analysis:** Affluence Grading.
+> *   **Logic:** None.
+> *   **Action:** Premium vs. Mass targeting.
+
+**Q50. [Open End]**
+Finally, is there anything else you would like to tell us about your tea drinking habits that we haven't asked?
+*[FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).*
+
+> **Researcher Note:**
+> *   **Analysis:** Unmet Needs / Catch-all.
+> *   **Logic:** None.
+> *   **Action:** Identify blind spots.
+
+---
+
+### **CLOSING SECTION**
+
+**Thank You Page:**
+"Thank you very much for your time and valuable insights. Your responses have been successfully recorded. You may now close this window."`,
+
+            ksa: `# Quantitative Market Research Questionnaire: Tea Consumption in Saudi Arabia
+
+**Survey Title:** Usage, Awareness, and Purchase Habits of Tea in KSA
+**Introduction:**
+"Thank you for participating in this survey. It will not take more than 20 minutes. Your input is critical and please give your unbiased view. Please take time to think through before answering."
+
+---
+
+### **SECTION 1: SCREENING & DEMOGRAPHICS**
+
+**Q1. [Single Select]**
+Please select your gender.
+1. Male
+2. Female
+
+> **Researcher Note:**
+> *   **Analysis:** Frequency Count / Cross-tabulation.
+> *   **Logic:** Terminate if quotas full.
+> *   **Action:** Ensure representative gender split (approx 60/40 Male skew in KSA usually, or 50/50 depending on specific target).
+
+**Q2. [Single Select]**
+Please select your age group.
+1. Under 18 [TERMINATE]
+2. 18 – 24
+3. 25 – 34
+4. 35 – 44
+5. 45 – 55
+6. Above 55 [TERMINATE]
+
+> **Researcher Note:**
+> *   **Analysis:** Frequency Count.
+> *   **Logic:** Terminate <18 or >55.
+> *   **Action:** Target core consumption group.
+
+**Q3. [Single Select]**
+Which city in Saudi Arabia do you currently reside in?
+1. Riyadh
+2. Jeddah
+3. Dammam / Khobar
+4. Mecca
+5. Medina
+6. Abha
+7. Tabuk
+8. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Regional Analysis.
+> *   **Logic:** None.
+> *   **Action:** Geographic coverage check.
+
+**Q4. [Single Select]**
+What is your nationality?
+1. Saudi National
+2. Arab Expat (Egypt, Jordan, Lebanon, Syria, etc.)
+3. Asian Expat (India, Pakistan, Philippines, etc.)
+4. Western Expat
+5. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Segmentation by cultural background.
+> *   **Logic:** None.
+> *   **Action:** Tea habits vary heavily by nationality (e.g., Karak for Asians/Locals vs. Green tea).
+
+**Q5. [Single Select]**
+Which of the following beverages have you consumed in the past 3 months?
+1. Carbonated Soft Drinks
+2. Bottled Water
+3. Fresh Juice
+4. Coffee (Arabic/Turkish/Espresso)
+5. Tea (Red, Green, Karak, etc.)
+6. Energy Drinks
+7. None of the above [TERMINATE]
+
+> **Researcher Note:**
+> *   **Analysis:** Incidence Check.
+> *   **Logic:** Terminate if "Tea" is not selected.
+> *   **Action:** Filter for Category Users.
+
+---
+
+### **SECTION 2: HABITS & OCCASIONS (CULTURAL INSIGHTS)**
+
+**Q6. [Single Select]**
+How often do you consume tea?
+1. Multiple times a day
+2. Once a day
+3. 2-3 times a week
+4. Once a week
+5. Less often
+6. I do not drink tea anymore [TERMINATE]
+
+> **Researcher Note:**
+> *   **Analysis:** Frequency distribution.
+> *   **Logic:** Terminate non-active users.
+> *   **Action:** Define "Heavy" vs "Light" users.
+
+**Q7. [Multi Select]**
+**[Cultural Insight]** In which of the following locations do you usually consume tea?
+1. At home
+2. At the office / workplace
+3. At a Coffee Shop / Café
+4. At a "Dewaniya" / "Istraha" (Gathering with friends)
+5. While camping / "Kashta" / Picnics
+6. On the go (Drive-thru / Tea shops like "Tea Ghamder")
+7. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Occasion-based segmentation.
+> *   **Logic:** None.
+> *   **Action:** Understand the "Out of Home" vs "In Home" dynamic specific to KSA males vs females.
+
+**Q8. [Grid - Single Select]**
+**Scale:** 1 = Never, 2 = Rarely, 3 = Sometimes, 4 = Often, 5 = Always.
+Who do you usually drink tea with?
+
+| Context | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Alone | ( ) | ( ) | ( ) | ( ) | ( ) |
+| With Family (Spouse/Kids/Parents) | ( ) | ( ) | ( ) | ( ) | ( ) |
+| With Male Friends (Shabab) | ( ) | ( ) | ( ) | ( ) | ( ) |
+| With Female Friends | ( ) | ( ) | ( ) | ( ) | ( ) |
+| With Colleagues | ( ) | ( ) | ( ) | ( ) | ( ) |
+| With Guests | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Overall Frequency of Social Drinking | ( ) | ( ) | ( ) | ( ) | ( ) |
+| **[FRAUD CHECK]** Select 'Rarely' for this row | ( ) | ( ) | ( ) | ( ) | ( ) |
+
+> **Researcher Note:**
+> *   **Analysis:** Social Context Analysis.
+> *   **Logic:** Fraud check included in grid.
+> *   **Action:** Validate the hypothesis of high social consumption in KSA.
+
+**Q9. [Multi Select]**
+What types of tea do you consume?
+1. Loose Black Tea (Red Tea)
+2. Teabags (Black)
+3. Green Tea
+4. Karak / Milk Tea / Adani
+5. Herbal Infusions (Chamomile, Mint, etc.)
+6. Iced Tea
+7. Specialty / Matcha
+8. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Product Mix.
+> *   **Logic:** None.
+> *   **Action:** Determine portfolio focus.
+
+**Q10. [Single Select]**
+**[Disruption Insight]** Have you faced any issues finding your preferred tea type in stores recently (Supply Chain)?
+1. Yes, frequently out of stock
+2. Yes, occasionally out of stock
+3. No, always available
+4. I haven't noticed
+
+> **Researcher Note:**
+> *   **Analysis:** Supply Chain Stability.
+> *   **Logic:** None.
+> *   **Action:** Identify distribution gaps.
+
+**Q11. [Open End]**
+**[Cultural Insight]** When you are at a gathering (Istraha or family visit), why is tea important to the experience? Please describe in a few sentences.
+*(Researcher: [FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).)*
+
+> **Researcher Note:**
+> *   **Analysis:** Text Analytics / Sentiment Analysis.
+> *   **Logic:** None.
+> *   **Action:** Qualitative understanding of the emotional bond with tea.
+
+**Q12. [Single Select]**
+Who is primarily responsible for **purchasing** the tea for your household?
+1. I am
+2. My spouse
+3. My parent(s)
+4. The driver / house help
+5. Shared responsibility
+
+> **Researcher Note:**
+> *   **Analysis:** Decision Maker profiling.
+> *   **Logic:** None.
+> *   **Action:** Target the shopper vs consumer.
+
+**Q13. [Single Select]**
+Who is primarily responsible for **preparing** the tea you drink?
+1. Myself
+2. My spouse
+3. My parent(s)
+4. House help / Maid
+5. Barista / Tea shop worker
+
+> **Researcher Note:**
+> *   **Analysis:** Preparation habits.
+> *   **Logic:** None.
+> *   **Action:** Insight into convenience needs (Teabags vs Loose).
+
+**Q14. [Single Select]**
+What time of day do you most crave tea?
+1. Early Morning (Breakfast)
+2. Mid-morning
+3. After Lunch
+4. Late Afternoon (Asr time)
+5. Evening (post-dinner)
+6. Late night
+
+> **Researcher Note:**
+> *   **Analysis:** Day-part analysis.
+> *   **Logic:** None.
+> *   **Action:** Marketing timing optimization.
+
+**Q15. [Single Select]**
+**[Market Policy Change]** With recent economic shifts (VAT, inflation), how has your tea consumption changed?
+1. I buy cheaper brands now
+2. I buy less quantity
+3. I buy in bulk/promotions only
+4. No change, I stick to my brand regardless of price
+5. I drink more tea as a cheaper alternative to coffee
+
+> **Researcher Note:**
+> *   **Analysis:** Price Elasticity / Economic Impact.
+> *   **Logic:** None.
+> *   **Action:** Pricing strategy adjustment.
+
+---
+
+### **SECTION 3: BRAND FUNNEL & LANDSCAPE**
+
+**Q16. [Open End]**
+When you think of Tea, which brand comes to your mind first?
+*(Researcher: [FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).)*
+
+> **Researcher Note:**
+> *   **Analysis:** Top of Mind (TOM) Awareness.
+> *   **Logic:** None.
+> *   **Action:** Brand Salience.
+
+**Q17. [Multi Select]**
+Which of the following tea brands have you heard of? (Select all that apply)
+1. Lipton
+2. Rabea
+3. Al Kbous
+4. Brooke Bond / Red Label
+5. Twinings
+6. Ahmad Tea
+7. Baeshen
+8. Al Wazah (Swan)
+9. Dilmah
+10. **[New Brand]** Aswad (Hypothetical/New Entrant)
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Total Spontaneous + Aided Awareness.
+> *   **Logic:** Anchor for subsequent funnel questions.
+> *   **Action:** Competitive set benchmarking.
+
+**Q18. [Multi Select]**
+Which of the following brands have you **ever tried**?
+*(Ask only for brands aware of in Previous Question)*
+1. Lipton
+2. Rabea
+3. Al Kbous
+4. Brooke Bond / Red Label
+5. Twinings
+6. Ahmad Tea
+7. Baeshen
+8. Al Wazah (Swan)
+9. Dilmah
+10. **[New Brand]** Aswad
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Trial Rate.
+> *   **Logic:** Masking applied (Show only Q17 selections).
+> *   **Action:** Conversion efficiency (Awareness to Trial).
+
+**Q19. [Multi Select]**
+Which brands have you consumed in the **last 3 months**?
+*(Ask only for brands tried in Previous Question)*
+1. Lipton
+2. Rabea
+3. Al Kbous
+4. Brooke Bond / Red Label
+5. Twinings
+6. Ahmad Tea
+7. Baeshen
+8. Al Wazah (Swan)
+9. Dilmah
+10. **[New Brand]** Aswad
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** P3M Usage (Regular Usage).
+> *   **Logic:** Masking applied (Show only Q18 selections).
+> *   **Action:** Active user base measurement.
+
+**Q20. [Single Select]**
+Which brand do you use **most often**?
+*(Ask only for brands used in Previous Question)*
+1. Lipton
+2. Rabea
+3. Al Kbous
+4. Brooke Bond / Red Label
+5. Twinings
+6. Ahmad Tea
+7. Baeshen
+8. Al Wazah (Swan)
+9. Dilmah
+10. **[New Brand]** Aswad
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Market Share / BUMO (Brand Used Most Often).
+> *   **Logic:** Masking applied (Show only Q19 selections).
+> *   **Action:** Core loyalty measurement.
+
+**Q21. [Multi Select]**
+**[Reputation Risk]** Have you stopped buying any tea brand recently due to bad reputation, rumors, or boycotts?
+1. Lipton
+2. Rabea
+3. Al Kbous
+4. Brooke Bond / Red Label
+5. Twinings
+6. Ahmad Tea
+7. Others (specify)
+8. No, I have not stopped buying any brand
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Erosion / Churn analysis.
+> *   **Logic:** None.
+> *   **Action:** Crisis management insights.
+
+---
+
+### **SECTION 4: PURCHASE JOURNEY & EVALUATION**
+
+**Q22. [Single Select]**
+Where do you mostly buy your tea for home consumption?
+1. Hypermarket (Lulu, Danube, Carrefour, Panda)
+2. Supermarket (Othaim, Tamimi)
+3. Bakala / Mini-market
+4. Online (Amazon, Noon, Nana)
+5. Wholesalers
+6. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Channel Strategy.
+> *   **Logic:** None.
+> *   **Action:** Retail distribution focus.
+
+**Q23. [Multi Select]**
+What are the top 3 factors that influence your choice of tea brand?
+1. Strong Taste / "Thageel"
+2. Aroma / Smell
+3. Color of the tea
+4. Price / Promotions
+5. Brand Reputation
+6. Packaging design
+7. Organic / Natural ingredients
+8. Recommendations from friends/family
+9. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Key Drivers of Purchase.
+> *   **Logic:** Limit to 3 selections.
+> *   **Action:** Value proposition refinement.
+
+**Q24. [Grid - Single Select]**
+**Scale:** 1 = Poor, 2 = Fair, 3 = Average, 4 = Good, 5 = Excellent.
+Please rate your **Most Often Used Brand** (from Q20) on the following attributes:
+
+| Attribute | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Quality of Taste | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Richness of Aroma | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Redness/Darkness of Color | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Value for Money | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Availability in stores | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Attractiveness of Packaging | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Purity (No dust/impurities) | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Consistency (Taste stays same) | ( ) | ( ) | ( ) | ( ) | ( ) |
+| **Overall Satisfaction** | ( ) | ( ) | ( ) | ( ) | ( ) |
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Equity / Performance gaps.
+> *   **Logic:** Pipe in Brand Name from Q20.
+> *   **Action:** Product improvement roadmap.
+
+**Q25. [Single Select]**
+What is your preferred pack size?
+1. Small (25-50 bags / <200g)
+2. Medium (100 bags / 200-400g)
+3. Large / Family Pack (200+ bags / >500g)
+4. Single serve / Ready to drink
+5. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** SKU optimization.
+> *   **Logic:** None.
+> *   **Action:** Inventory planning.
+
+**Q26. [Single Select]**
+**[Innovation Insight]** If you could scan a QR code on the tea box to trace the tea leaves from the farm to your cup (Blockchain/Transparency), how would this impact your purchase?
+1. I would definitely buy it more
+2. I might buy it more
+3. It makes no difference to me
+4. I would avoid it (Privacy concerns)
+
+> **Researcher Note:**
+> *   **Analysis:** Tech adoption / Trust.
+> *   **Logic:** None.
+> *   **Action:** Smart packaging strategy.
+
+**Q27. [Single Select]**
+**[Innovation Insight]** Have you ever used an AI-powered delivery app (like Jahez, HungerStation) to order ready-made tea?
+1. Yes, regularly
+2. Yes, occasionally
+3. No, but I would
+4. No, I prefer making it myself or going to the shop
+
+> **Researcher Note:**
+> *   **Analysis:** Channel shift (Q-Commerce).
+> *   **Logic:** None.
+> *   **Action:** Partnership opportunities with aggregators.
+
+**Q28. [Grid - Single Select]**
+**Scale:** 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree.
+To what extent do you agree with the following statements about tea?
+
+| Statement | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| I prefer loose tea over tea bags for better taste | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Tea is essential for my mental focus | ( ) | ( ) | ( ) | ( ) | ( ) |
+| I am willing to pay more for organic/sustainable tea | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Tea brings people together in Saudi culture | ( ) | ( ) | ( ) | ( ) | ( ) |
+| I like experimenting with new tea flavors | ( ) | ( ) | ( ) | ( ) | ( ) |
+| I worry about the sugar content in my tea | ( ) | ( ) | ( ) | ( ) | ( ) |
+| I only drink tea if it is "Karak" style | ( ) | ( ) | ( ) | ( ) | ( ) |
+| I prefer tea brands that support local charities | ( ) | ( ) | ( ) | ( ) | ( ) |
+| **Overall Attachment to Tea Category** | ( ) | ( ) | ( ) | ( ) | ( ) |
+
+> **Researcher Note:**
+> *   **Analysis:** Psychographics / Attitude usage.
+> *   **Logic:** None.
+> *   **Action:** Communication messaging pillars.
+
+**Q29. [Open End]**
+What is the one thing you dislike most about the current tea brands available in the market?
+*(Researcher: [FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).)*
+
+> **Researcher Note:**
+> *   **Analysis:** Pain Point Analysis.
+> *   **Logic:** None.
+> *   **Action:** Identify market gaps.
+
+**Q30. [Single Select]**
+**[Cultural Insight]** How much sugar do you typically add to your cup of tea?
+1. No sugar
+2. Little (Less than 1 spoon)
+3. Medium (1-2 spoons)
+4. Sweet (2-3 spoons)
+5. Very Sweet (More than 3 spoons)
+6. I use artificial sweeteners (Stevia, etc.)
+
+> **Researcher Note:**
+> *   **Analysis:** Health profiling / Taste profile.
+> *   **Logic:** None.
+> *   **Action:** Health trend monitoring (Diabetes awareness vs tradition).
+
+---
+
+### **SECTION 5: CONCEPT & INNOVATION TESTING**
+
+*We are testing a new concept for a tea brand: "Desert Gold – A premium, organic tea blend specifically crafted for the Saudi water taste profile, ensuring perfect color and strength every time."*
+
+**Q31. [Single Select]**
+**Scale:** 1 = Definitely would not buy, 2 = Probably would not buy, 3 = Might or might not buy, 4 = Probably would buy, 5 = Definitely would buy.
+Based on the description above, how likely are you to buy "Desert Gold"?
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Concept Testing (Purchase Intent).
+> *   **Logic:** None.
+> *   **Action:** Go/No-Go decision on NPD.
+
+**Q32. [Single Select]**
+**Scale:** 1 = Very Unqiue, 2 = Somewhat Unique, 3 = Average, 4 = Somewhat Common, 5 = Very Common.
+How unique do you find this concept?
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Uniqueness Score.
+> *   **Logic:** None.
+> *   **Action:** Differentiation check.
+
+**Q33. [Single Select]**
+**Scale:** 1 = Much cheaper, 2 = Slightly cheaper, 3 = Same price, 4 = Slightly more expensive, 5 = Much more expensive.
+Compared to your current brand, how would you expect "Desert Gold" to be priced?
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Price Perception.
+> *   **Logic:** None.
+> *   **Action:** Pricing strategy.
+
+**Q34. [Single Select]**
+Which tagline do you prefer for this new brand?
+1. "The Taste of Tradition"
+2. "Perfectly Saudi, Perfectly Strong"
+3. "Nature's Gold in Your Cup"
+4. "Brewed for Gatherings"
+
+> **Researcher Note:**
+> *   **Analysis:** Communication check.
+> *   **Logic:** None.
+> *   **Action:** Marketing copy selection.
+
+**Q35. [Single Select]**
+**[MANDATORY PREFERENCE]** Considering the concept and the taglines, which element did you like the **best** overall?
+1. The idea of it being Organic
+2. The idea of it being crafted for Saudi water
+3. The name "Desert Gold"
+4. The tagline "Perfectly Saudi, Perfectly Strong"
+5. None of it appealed to me
+
+> **Researcher Note:**
+> *   **Analysis:** Key Selling Point (KSP) identification.
+> *   **Logic:** None.
+> *   **Action:** Focus marketing on the strongest hook.
+
+---
+
+### **SECTION 6: DEEP DIVE & BARRIERS**
+
+**Q36. [Multi Select]**
+When you are **NOT** drinking tea, what is the main barrier?
+1. Prefer Coffee/Caffeine kick
+2. Takes too long to prepare
+3. Causes acidity/heartburn
+4. Stains teeth
+5. Too hot for the weather
+6. Bored of the taste
+7. Others (specify)
+8. None
+
+> **Researcher Note:**
+> *   **Analysis:** Barrier Analysis.
+> *   **Logic:** None.
+> *   **Action:** Overcoming objections.
+
+**Q37. [Single Select]**
+**[New Brand]** Have you noticed any new tea brands launching in the last 6 months?
+1. Yes, many
+2. Yes, a few
+3. No
+4. Not sure
+
+> **Researcher Note:**
+> *   **Analysis:** Market dynamism perception.
+> *   **Logic:** None.
+> *   **Action:** Competitive intelligence.
+
+**Q38. [Grid - Single Select]**
+**Scale:** 1 = Not at all important, 2 = Slightly Important, 3 = Moderately Important, 4 = Very Important, 5 = Extremely Important.
+How important are the following certifications to you?
+
+| Certification | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Organic | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Fair Trade (Ethical sourcing) | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Halal Certified | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Plastic-free / Biodegradable bags | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Saudi Made (Local production) | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Sugar-free | ( ) | ( ) | ( ) | ( ) | ( ) |
+| ISO Quality Standard | ( ) | ( ) | ( ) | ( ) | ( ) |
+| Non-GMO | ( ) | ( ) | ( ) | ( ) | ( ) |
+| **Overall Importance of Certifications** | ( ) | ( ) | ( ) | ( ) | ( ) |
+
+> **Researcher Note:**
+> *   **Analysis:** Claims prioritization.
+> *   **Logic:** None.
+> *   **Action:** Packaging claims strategy.
+
+**Q39. [Open End]**
+If you could create your dream tea flavor or product, what would it be?
+*(Researcher: [FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).)*
+
+> **Researcher Note:**
+> *   **Analysis:** Ideation / Co-creation.
+> *   **Logic:** None.
+> *   **Action:** NPD Pipeline.
+
+**Q40. [Single Select]**
+Do you follow any influencers or food bloggers in Saudi Arabia who talk about tea or cafes?
+1. Yes
+2. No
+
+> **Researcher Note:**
+> *   **Analysis:** Media consumption.
+> *   **Logic:** None.
+> *   **Action:** Influencer marketing budget allocation.
+
+**Q41. [Multi Select]**
+If Yes to Q40, who do you follow? (Or where do you see reviews?)
+1. TikTok Foodies
+2. Instagram Influencers
+3. Snapchat personalities
+4. Twitter / X discussions
+5. YouTube reviewers
+6. Others (specify)
+7. Not applicable
+
+> **Researcher Note:**
+> *   **Analysis:** Channel planning.
+> *   **Logic:** Show if Q40=Yes.
+> *   **Action:** Media mix optimization.
+
+**Q42. [Single Select]**
+**[Disruption Insight]** If your favorite tea brand permanently increased its price by 25%, what would you do?
+1. Continue buying it
+2. Switch to a cheaper brand temporarily
+3. Switch to a cheaper brand permanently
+4. Stop drinking tea
+5. Wait for promotions
+
+> **Researcher Note:**
+> *   **Analysis:** Price Sensitivity Meter (PSM) proxy.
+> *   **Logic:** None.
+> *   **Action:** Pricing resilience check.
+
+**Q43. [Single Select]**
+**[Innovation Insight]** Would you be interested in a "Smart Tea Machine" (like Nespresso but for Karak/Tea) for your home?
+1. Yes, definitely
+2. Yes, maybe
+3. No, I prefer traditional brewing
+4. No, too expensive
+
+> **Researcher Note:**
+> *   **Analysis:** Hardware innovation potential.
+> *   **Logic:** None.
+> *   **Action:** Partnership with appliance makers.
+
+**Q44. [Multi Select]**
+Which of these promotional offers appeals to you most?
+1. Buy 1 Get 1 Free
+2. Extra quantity (e.g., 100 + 20 free bags)
+3. Free mug/glass with pack
+4. Price discount (e.g., 20% off)
+5. Chance to win a prize (Car, iPhone, etc.)
+6. Others (specify)
+7. None
+
+> **Researcher Note:**
+> *   **Analysis:** Trade marketing effectiveness.
+> *   **Logic:** None.
+> *   **Action:** Promo strategy.
+
+**Q45. [Open End]**
+Please describe your "Perfect Tea Moment" in detail. Where are you, who are you with, and how does it feel?
+*(Researcher: [FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).)*
+
+> **Researcher Note:**
+> *   **Analysis:** Emotional profiling.
+> *   **Logic:** None.
+> *   **Action:** Ad creative briefing.
+
+---
+
+### **SECTION 7: PROFILING & CLOSING**
+
+**Q46. [Single Select]**
+What is your highest level of education?
+1. High School or below
+2. Diploma / Vocational
+3. University Degree (Bachelor's)
+4. Master's / PhD
+5. Prefer not to say
+
+> **Researcher Note:**
+> *   **Analysis:** Demographics.
+> *   **Logic:** None.
+> *   **Action:** Socio-economic classification (SEC).
+
+**Q47. [Single Select]**
+What is your employment status?
+1. Student
+2. Employed Full-time
+3. Employed Part-time
+4. Self-employed / Business Owner
+5. Homemaker
+6. Unemployed
+7. Retired
+
+> **Researcher Note:**
+> *   **Analysis:** Demographics.
+> *   **Logic:** None.
+> *   **Action:** Lifestyle context.
+
+**Q48. [Single Select]**
+What is your monthly household income (SAR)?
+1. Less than 5,000 SAR
+2. 5,000 – 10,000 SAR
+3. 10,001 – 20,000 SAR
+4. 20,001 – 35,000 SAR
+5. More than 35,000 SAR
+6. Prefer not to say
+
+> **Researcher Note:**
+> *   **Analysis:** Purchasing Power.
+> *   **Logic:** None.
+> *   **Action:** Premium vs Mass targeting.
+
+**Q49. [Single Select]**
+How many people live in your household (including yourself)?
+1. 1 (Live alone)
+2. 2
+3. 3-4
+4. 5-7
+5. 8 or more
+
+> **Researcher Note:**
+> *   **Analysis:** Consumption volume prediction.
+> *   **Logic:** None.
+> *   **Action:** Pack size correlation.
+
+**Q50. [Single Select]**
+**[Fraud Check]** To ensure you are paying attention, please select "Blue" below.
+1. Red
+2. Green
+3. Blue
+4. Yellow
+
+> **Researcher Note:**
+> *   **Analysis:** Data Quality Control.
+> *   **Logic:** Terminate if "Blue" is not selected.
+> *   **Action:** Clean data set.
+
+---
+
+### **CLOSING SECTION**
+
+**Thank You Page:**
+> "Thank you very much for your time and valuable insights. Your responses have been successfully recorded. You may now close this window."`,
+
+            usa: `# U&A and Purchase Journey: Tea Category (USA)
+
+**Survey Title:** 2024 Tea Consumption & Market Dynamics Study
+
+**INTRODUCTION**
+"Thank you for participating in this survey. It will not take more than 20 minutes. Your input is critical and please give your unbiased view. Please take time to think through before answering."
+
+---
+
+### SECTION 1: SCREENING & DEMOGRAPHICS
+
+**Q1. [Single Select]**
+What is your gender?
+1. Male
+2. Female
+3. Non-binary / Third gender
+4. Prefer not to say
+
+> **Researcher Note:**
+> *   **Analysis:** Frequency Count.
+> *   **Logic:** Terminate if "Prefer not to say" (Strict quota adherence).
+> *   **Action:** Ensure sample balance (50/50 split).
+
+**Q2. [Single Select]**
+Which of the following age groups do you fall into?
+1. Under 18
+2. 18 – 24
+3. 25 – 34
+4. 35 – 44
+5. 45 – 55
+6. 56 or older
+
+> **Researcher Note:**
+> *   **Analysis:** Frequency Count.
+> *   **Logic:** Terminate if 1 or 6.
+> *   **Action:** Target Audience validation.
+
+**Q3. [Single Select]**
+Do you or any immediate family member work in any of the following industries?
+1. Advertising / Public Relations
+2. Market Research
+3. Journalism / Media
+4. Beverage Manufacturing or Distribution
+5. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Exclusion.
+> *   **Logic:** Terminate if 1, 2, 3, or 4.
+> *   **Action:** Standard Security Blindness.
+
+**Q4. [Single Select]**
+Which of the following beverages have you consumed in the past 3 months?
+1. Carbonated Soft Drinks
+2. Coffee
+3. Hot Tea
+4. Iced / Ready-to-Drink (RTD) Tea
+5. Energy Drinks
+6. Bottled Water
+7. Others (specify)
+8. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Category Penetration.
+> *   **Logic:** Terminate if 3 AND 4 are not selected. (Must be a tea drinker).
+> *   **Action:** Define Category Users.
+
+**Q5. [Single Select]**
+[FRAUD CHECK] To ensure our data is accurate, please select "Purple" from the list below.
+1. Red
+2. Blue
+3. Purple
+4. Green
+
+> **Researcher Note:**
+> *   **Analysis:** Data Quality.
+> *   **Logic:** Terminate if not 3.
+> *   **Action:** Remove bots/inattentive respondents.
+
+---
+
+### SECTION 2: HABITS & USAGE
+
+**Q6. [Single Select]**
+How often do you consume Tea (Hot or Iced)?
+1. More than once a day
+2. Once a day
+3. 2-3 times a week
+4. Once a week
+5. 2-3 times a month
+6. Less often
+
+> **Researcher Note:**
+> *   **Analysis:** Frequency Distribution.
+> *   **Logic:** Terminate if 6 (Low incidence user).
+> *   **Action:** Segment Heavy vs. Light users.
+
+**Q7. [Multi Select]**
+Which formats of tea do you typically consume?
+1. Teabags (Standard)
+2. Loose Leaf Tea
+3. Ready-to-Drink (Bottled/Canned Iced Tea)
+4. Powdered Tea Mixes
+5. Tea Pods / Capsules (e.g., K-Cups)
+6. Others (specify)
+7. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Format Preference.
+> *   **Logic:** None.
+> *   **Action:** Identify format trends (convenience vs. ritual).
+
+**Q8. [Multi Select]**
+What types of tea do you drink?
+1. Black Tea
+2. Green Tea
+3. Herbal / Fruit Tisanes (Caffeine-free)
+4. Matcha
+5. Oolong
+6. White Tea
+7. Functional / Wellness Tea (e.g., Sleep, Digestion)
+8. Others (specify)
+9. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Sub-category usage.
+> *   **Logic:** None.
+> *   **Action:** Portfolio planning.
+
+**Q9. [Open End]**
+Thinking about your favorite tea occasion, please describe why you chose tea over other beverages at that specific moment.
+*(Researcher Note: [FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).)*
+
+> **Researcher Note:**
+> *   **Analysis:** Text Analytics / Word Cloud.
+> *   **Logic:** None.
+> *   **Action:** Qualitative Need-State identification.
+
+**Q10. [Single Select]**
+**Scale:** 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree.
+To what extent do you agree with this statement: "I am actively looking to replace my coffee consumption with tea for health reasons."
+1. 1 - Strongly Disagree
+2. 2 - Disagree
+3. 3 - Neutral
+4. 4 - Agree
+5. 5 - Strongly Agree
+
+> **Researcher Note:**
+> *   **Analysis:** Top 2 Box.
+> *   **Logic:** None.
+> *   **Action:** Source of Volume analysis.
+
+---
+
+### SECTION 3: BRAND FUNNEL (AWARENESS & USAGE)
+
+**Q11. [Multi Select]**
+Which of the following Tea brands are you aware of? (Select all that apply)
+1. Lipton
+2. Bigelow
+3. Tazo
+4. Celestial Seasonings
+5. Pure Leaf
+6. Yogi
+7. Twinings
+8. Arizona
+9. Honest Tea
+10. Vahdam (New D2C Brand)
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Total Awareness.
+> *   **Logic:** None.
+> *   **Action:** Brand Visibility check.
+
+**Q12. [Multi Select]**
+Which of these brands have you **ever purchased or consumed**?
+*(Ask only for brands selected in Q11)*
+1. Lipton
+2. Bigelow
+3. Tazo
+4. Celestial Seasonings
+5. Pure Leaf
+6. Yogi
+7. Twinings
+8. Arizona
+9. Honest Tea
+10. Vahdam (New D2C Brand)
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Trial Rate.
+> *   **Logic:** Masking applied based on Q11.
+> *   **Action:** Conversion efficiency (Awareness to Trial).
+
+**Q13. [Multi Select]**
+Which of these brands have you purchased or consumed in the **last 3 months**?
+*(Ask only for brands selected in Q12)*
+1. Lipton
+2. Bigelow
+3. Tazo
+4. Celestial Seasonings
+5. Pure Leaf
+6. Yogi
+7. Twinings
+8. Arizona
+9. Honest Tea
+10. Vahdam (New D2C Brand)
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Recent Usage / Penetration.
+> *   **Logic:** Masking applied based on Q12.
+> *   **Action:** Active user base sizing.
+
+**Q14. [Single Select]**
+Which **ONE** brand do you consume **most often**?
+*(Ask only for brands selected in Q13)*
+1. Lipton
+2. Bigelow
+3. Tazo
+4. Celestial Seasonings
+5. Pure Leaf
+6. Yogi
+7. Twinings
+8. Arizona
+9. Honest Tea
+10. Vahdam (New D2C Brand)
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Market Share (Self-Reported).
+> *   **Logic:** Masking applied based on Q13.
+> *   **Action:** Core Loyalty identification.
+
+**Q15. [Single Select]**
+If your "Most Often" brand was unavailable, what would you do?
+1. Buy a different brand at the same store
+2. Go to a different store to find my brand
+3. Buy a different beverage category (e.g., Coffee, Water)
+4. Buy nothing
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Equity / Elasticity.
+> *   **Logic:** None.
+> *   **Action:** Loyalty strength assessment.
+
+---
+
+### SECTION 4: PURCHASE JOURNEY & MARKET SIMULATION
+
+**Q16. [Single Select]**
+Where do you primarily purchase your tea?
+1. Grocery Supermarket (e.g., Kroger, Publix)
+2. Mass Merchandiser (e.g., Walmart, Target)
+3. Club Stores (e.g., Costco, Sam's Club)
+4. Online Retailer (e.g., Amazon)
+5. Brand's Direct Website (DTC)
+6. Convenience Store / Gas Station
+7. Specialty Tea Shop
+8. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Channel Distribution.
+> *   **Logic:** None.
+> *   **Action:** Channel strategy optimization.
+
+**Q17. [Multi Select]**
+**[Disruption Insight]** Have you experienced any of the following issues when buying tea in the last 6 months?
+1. My preferred brand was out of stock
+2. The price increased significantly
+3. Packaging size shrank (Shrinkflation)
+4. Limited variety of flavors available
+5. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Supply Chain/Inflation Impact.
+> *   **Logic:** None.
+> *   **Action:** Supply chain resilience planning.
+
+**Q18. [Single Select]**
+**[Market Policy Change]** If the price of your favorite tea increased by 15% due to new import tariffs or economic shifts, how would your purchase behavior change?
+1. Continue buying the same amount
+2. Buy less often
+3. Switch to a cheaper brand
+4. Stop drinking tea
+5. Switch to loose leaf to save money
+
+> **Researcher Note:**
+> *   **Analysis:** Price Sensitivity / Elasticity.
+> *   **Logic:** None.
+> *   **Action:** Pricing strategy.
+
+**Q19. [Multi Select]**
+What are the primary drivers for your tea purchase decision?
+1. Flavor / Taste
+2. Price / Promotion
+3. Brand Trust
+4. Health Benefits (Functional)
+5. Sustainable / Eco-friendly Packaging
+6. Caffeine Content
+7. Origin of Tea (e.g., Darjeeling, Japan)
+8. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Key Purchase Drivers.
+> *   **Logic:** None.
+> *   **Action:** Marketing messaging hierarchy.
+
+**Q20. [Single Select]**
+**[Innovation Insight]** How likely are you to purchase tea based on an AI-driven recommendation (e.g., a quiz that scans your health data to suggest a blend)?
+**Scale:** 1 = Very Unlikely, 2 = Unlikely, 3 = Neutral, 4 = Likely, 5 = Very Likely.
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Tech Adoption.
+> *   **Logic:** None.
+> *   **Action:** Innovation pipeline validation.
+
+**Q21. [Multi Select]**
+**[Cultural Insight]** Which ethical claims matter most to you?
+1. Fair Trade Certified
+2. Organic / Non-GMO
+3. Plastic-free Tea Bags (Microplastic concern)
+4. Carbon Neutral Production
+5. Minority-owned Business
+6. None of these matter to me
+
+> **Researcher Note:**
+> *   **Analysis:** ESG Importance.
+> *   **Logic:** None.
+> *   **Action:** CSR strategy.
+
+**Q22. [Open End]**
+Describe the last time you decided *not* to buy a specific tea brand because of something you heard or read about them (Reputation Risk).
+*(Researcher Note: [FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).)*
+
+> **Researcher Note:**
+> *   **Analysis:** Sentiment Analysis.
+> *   **Logic:** None.
+> *   **Action:** Risk mitigation.
+
+---
+
+### SECTION 5: OCCASIONS & MOTIVATIONS
+
+**Q23. [Multi Select]**
+At what times of day do you typically drink tea?
+1. Early Morning (Wake up)
+2. Mid-morning
+3. With Lunch
+4. Afternoon "Pick-me-up"
+5. With Dinner
+6. Evening / Before Bed
+7. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Daypart Analysis.
+> *   **Logic:** None.
+> *   **Action:** Occasion-based targeting.
+
+**Q24. [Multi Select]**
+Who do you usually consume tea with?
+1. Alone (Me time)
+2. With Partner / Spouse
+3. With Children
+4. With Friends / Social Gathering
+5. With Colleagues
+6. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Social Context.
+> *   **Logic:** None.
+> *   **Action:** Communication visual cues.
+
+**Q25. [Single Select]**
+**Scale:** 1 = Never, 2 = Rarely, 3 = Sometimes, 4 = Often, 5 = Always.
+How often do you drink tea specifically for **Mental Wellness** (e.g., de-stressing, mindfulness)?
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Psychographic Need State.
+> *   **Logic:** None.
+> *   **Action:** Positioning strategy (Wellness).
+
+**Q26. [Multi Select]**
+What functional benefits do you seek from tea?
+1. Energy / Alertness
+2. Sleep Aid / Relaxation
+3. Digestion / Gut Health
+4. Immunity Boost
+5. Skin Health / Beauty
+6. Weight Management
+7. None / Just for taste
+
+> **Researcher Note:**
+> *   **Analysis:** Benefit Segmentation.
+> *   **Logic:** None.
+> *   **Action:** Product formulation.
+
+**Q27. [Grid - Single Select]**
+**Scale:** 1 = Not at all important, 2 = Slightly Important, 3 = Moderately Important, 4 = Very Important, 5 = Extremely Important.
+Please rate the importance of the following packaging attributes:
+
+| Attribute | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Resealable bag/container | O | O | O | O | O |
+| Individually wrapped bags | O | O | O | O | O |
+| Compostable materials | O | O | O | O | O |
+| Aesthetic design (Looks good on counter) | O | O | O | O | O |
+| Clear nutritional info | O | O | O | O | O |
+| Bulk size availability | O | O | O | O | O |
+| Travel-friendly | O | O | O | O | O |
+| **Overall Packaging Satisfaction** | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Importance Driver Analysis.
+> *   **Logic:** None.
+> *   **Action:** Packaging optimization.
+
+**Q28. [Single Select]**
+Do you use any sweeteners or milk in your tea?
+1. Plain (Nothing added)
+2. Sugar / Honey / Agave
+3. Artificial Sweeteners
+4. Dairy Milk / Cream
+5. Plant-based Milk (Oat, Almond, Soy)
+6. Lemon / Citrus only
+
+> **Researcher Note:**
+> *   **Analysis:** Consumption Rituals.
+> *   **Logic:** None.
+> *   **Action:** Cross-promotion opportunities.
+
+**Q29. [Single Select]**
+**[New Brand Insight]** How willing are you to try a new tea brand that you have never heard of before?
+**Scale:** 1 = Very Unwilling, 2 = Unwilling, 3 = Neutral, 4 = Willing, 5 = Very Willing.
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Adoption Curve.
+> *   **Logic:** None.
+> *   **Action:** Launch strategy for new entrants.
+
+**Q30. [Open End]**
+What is the biggest frustration or "pain point" you experience with your current tea drinking routine?
+*(Researcher Note: [FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).)*
+
+> **Researcher Note:**
+> *   **Analysis:** Gap Analysis.
+> *   **Logic:** None.
+> *   **Action:** Product Innovation.
+
+---
+
+### SECTION 6: BRAND PERCEPTION & ATTRIBUTES
+
+**Q31. [Grid - Single Select]**
+**Scale:** 1 = Poor, 2 = Fair, 3 = Good, 4 = Very Good, 5 = Excellent.
+Thinking about the brand you use **Most Often** (Selected in Q14), please rate it on the following attributes:
+
+| Attribute | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Taste quality | O | O | O | O | O |
+| Variety of flavors | O | O | O | O | O |
+| Price / Value for money | O | O | O | O | O |
+| Availability in stores | O | O | O | O | O |
+| Natural ingredients | O | O | O | O | O |
+| Ethical sourcing | O | O | O | O | O |
+| Packaging convenience | O | O | O | O | O |
+| Brand reputation | O | O | O | O | O |
+| **Overall Satisfaction** | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Equity Profile.
+> *   **Logic:** Pipe in Brand Name from Q14.
+> *   **Action:** Competitive Benchmarking.
+
+**Q32. [Single Select]**
+Which brand do you consider to be the most **innovative** in the market today?
+1. Lipton
+2. Bigelow
+3. Tazo
+4. Celestial Seasonings
+5. Pure Leaf
+6. Yogi
+7. Twinings
+8. Arizona
+9. Honest Tea
+10. Vahdam
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Image.
+> *   **Logic:** None.
+> *   **Action:** Innovation leadership check.
+
+**Q33. [Single Select]**
+Which brand do you consider to be the most **premium**?
+1. Lipton
+2. Bigelow
+3. Tazo
+4. Celestial Seasonings
+5. Pure Leaf
+6. Yogi
+7. Twinings
+8. Arizona
+9. Honest Tea
+10. Vahdam
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Positioning.
+> *   **Logic:** None.
+> *   **Action:** Premiumization strategy.
+
+**Q34. [Grid - Single Select]**
+**Scale:** 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree.
+Please rate your agreement with the following statements regarding the Tea Category:
+
+| Statement | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| "I trust big brands more than small niche brands." | O | O | O | O | O |
+| "I am willing to pay more for organic tea." | O | O | O | O | O |
+| "I worry about pesticides in my tea." | O | O | O | O | O |
+| "I prefer loose leaf tea over tea bags for quality." | O | O | O | O | O |
+| "Cold Brew tea tastes better than hot brewed iced tea." | O | O | O | O | O |
+| "Tea is an essential part of my culture/heritage." | O | O | O | O | O |
+| "I like trying limited edition seasonal flavors." | O | O | O | O | O |
+| **"Overall, I am satisfied with the tea options available to me."** | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Psychographics / Category Attitudes.
+> *   **Logic:** None.
+> *   **Action:** Consumer profiling.
+
+**Q35. [Open End]**
+If you could create your dream tea product, what flavor or functional benefit would it have?
+*(Researcher Note: [FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).)*
+
+> **Researcher Note:**
+> *   **Analysis:** Ideation.
+> *   **Logic:** None.
+> *   **Action:** NPD (New Product Development).
+
+---
+
+### SECTION 7: CONCEPT TESTING (INNOVATION)
+
+**Concept Introduction:** *Please read the following description of a new tea product concept.*
+**Concept Name:** "Neuro-Brew"
+**Description:** A precision-fermented tea blend infused with adaptogens and nootropics, designed to enhance focus during the workday without the jitters of coffee. It comes with a QR code that links to an AI-generated focus playlist.
+
+**Q36. [Single Select]**
+**Scale:** 1 = Definitely would not buy, 2 = Probably would not buy, 3 = Might or might not buy, 4 = Probably would buy, 5 = Definitely would buy.
+Based on the description above, how likely would you be to buy "Neuro-Brew"?
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Purchase Intent (Top 2 Box).
+> *   **Logic:** None.
+> *   **Action:** Concept Viability.
+
+**Q37. [Single Select]**
+**Scale:** 1 = Very unique, 2 = Somewhat unique, 3 = Neutral, 4 = Somewhat ordinary, 5 = Very ordinary.
+How unique is this concept to you?
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Uniqueness Score.
+> *   **Logic:** None.
+> *   **Action:** Differentiation check.
+
+**Q38. [Single Select]**
+**Scale:** 1 = Much cheaper, 2 = Slightly cheaper, 3 = Same price, 4 = Slightly more expensive, 5 = Much more expensive.
+Compared to your current tea, how would you expect this product to be priced?
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Price Perception.
+> *   **Logic:** None.
+> *   **Action:** Pricing Strategy.
+
+**Q39. [Single Select]**
+Which element of the concept do you find most appealing?
+1. The focus/nootropic benefits
+2. "No jitters" claim
+3. AI-generated playlist feature
+4. Precision-fermented blend
+5. None of it appeals to me
+
+> **Researcher Note:**
+> *   **Analysis:** Feature Optimization.
+> *   **Logic:** None.
+> *   **Action:** Marketing Hook identification.
+
+**Q40. [Single Select]**
+**Scale:** 1 = Very Poor, 2 = Poor, 3 = Fair, 4 = Good, 5 = Excellent.
+How would you rate the name "Neuro-Brew"?
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Naming diagnostics.
+> *   **Logic:** None.
+> *   **Action:** Branding.
+
+**Q41. [Single Select]**
+Now, please evaluate the following Tagline A: **"Unlock Your Mind."**
+**Scale:** 1 = Dislike a lot, 2 = Dislike, 3 = Neutral, 4 = Like, 5 = Like a lot.
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Monadic Testing.
+> *   **Logic:** None.
+> *   **Action:** Tagline validation.
+
+**Q42. [Open End]**
+What did you like specifically about Tagline A ("Unlock Your Mind")?
+*(Researcher Note: [FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).)*
+
+> **Researcher Note:**
+> *   **Analysis:** Qualitative Diagnostics.
+> *   **Logic:** None.
+> *   **Action:** Copy refinement.
+
+**Q43. [Single Select]**
+Now, please evaluate Tagline B: **"Focus Flow, Zero Jitters."**
+**Scale:** 1 = Dislike a lot, 2 = Dislike, 3 = Neutral, 4 = Like, 5 = Like a lot.
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Monadic Testing.
+> *   **Logic:** None.
+> *   **Action:** Tagline validation.
+
+**Q44. [Single Select]**
+Now, please evaluate Tagline C: **"Smart Tea for Smart Work."**
+**Scale:** 1 = Dislike a lot, 2 = Dislike, 3 = Neutral, 4 = Like, 5 = Like a lot.
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Monadic Testing.
+> *   **Logic:** None.
+> *   **Action:** Tagline validation.
+
+**Q45. [Single Select]**
+Which of these taglines did you like the **best**?
+1. "Unlock Your Mind"
+2. "Focus Flow, Zero Jitters"
+3. "Smart Tea for Smart Work"
+4. None of them
+
+> **Researcher Note:**
+> *   **Analysis:** Preference Testing.
+> *   **Logic:** Mandatory Preference Question.
+> *   **Action:** Final selection.
+
+---
+
+### SECTION 8: PROFILING & CLOSING
+
+**Q46. [Single Select]**
+Which of the following best describes your employment status?
+1. Employed Full-time
+2. Employed Part-time
+3. Self-employed / Freelance
+4. Student
+5. Homemaker
+6. Retired
+7. Currently unemployed
+
+> **Researcher Note:**
+> *   **Analysis:** Demographics.
+> *   **Logic:** None.
+> *   **Action:** Profiling.
+
+**Q47. [Single Select]**
+What is your annual household income before taxes?
+1. Under $25,000
+2. $25,000 - $49,999
+3. $50,000 - $74,999
+4. $75,000 - $99,999
+5. $100,000 - $149,999
+6. $150,000 or more
+7. Prefer not to say
+
+> **Researcher Note:**
+> *   **Analysis:** SES Classification.
+> *   **Logic:** None.
+> *   **Action:** Economic segmentation.
+
+**Q48. [Single Select]**
+Which region of the USA do you live in?
+1. Northeast
+2. Midwest
+3. South
+4. West
+
+> **Researcher Note:**
+> *   **Analysis:** Geographic split.
+> *   **Logic:** None.
+> *   **Action:** Regional strategy.
+
+**Q49. [Single Select]**
+**Scale:** 1 = Very Low, 2 = Low, 3 = Moderate, 4 = High, 5 = Very High.
+How would you rate your overall interest in trying new beverage products generally?
+1. 1
+2. 2
+3. 3
+4. 4
+5. 5
+
+> **Researcher Note:**
+> *   **Analysis:** Early Adopter profiling.
+> *   **Logic:** None.
+> *   **Action:** Innovation targeting.
+
+**Q50. [Single Select]**
+Do you have any children under the age of 18 living in your household?
+1. Yes
+2. No
+
+> **Researcher Note:**
+> *   **Analysis:** Lifestage.
+> *   **Logic:** None.
+> *   **Action:** Household targeting.
+
+---
+
+### CLOSING SECTION
+
+**Thank You Page:**
+"Thank you for your time and valuable insights. Your responses have been successfully recorded. You may now close this window."`,
+
+            germany: `# Survey Title: Comprehensive Tea Usage & Awareness Study - Germany
+
+**INTRODUCTION**
+"Thank you for participating in this survey. It will not take more than 20 minutes. Your input is critical and please give your unbiased view. Please take time to think through before answering."
+
+---
+
+### SECTION 1: SCREENING & DEMOGRAPHICS (GDPR & TARGETING)
+
+**Q1. [Single Select]**
+To ensure we comply with General Data Protection Regulation (GDPR), please confirm that you consent to the anonymous processing of your data for market research purposes.
+1. Yes, I consent
+2. No, I do not consent
+
+> **Researcher Note:**
+> *   **Analysis:** Compliance Check
+> *   **Logic:** Terminate if 2.
+> *   **Action:** Ensure legal compliance.
+
+**Q2. [Single Select]**
+What is your gender?
+1. Male
+2. Female
+3. Non-binary / Prefer not to say
+
+> **Researcher Note:**
+> *   **Analysis:** Demographic Profiling
+> *   **Logic:** Quota check (Natural fallout or 50/50 split).
+> *   **Action:** Segmentation.
+
+**Q3. [Single Select]**
+Which of the following age groups do you fall into?
+1. Under 18
+2. 18 – 24
+3. 25 – 34
+4. 35 – 44
+5. 45 – 55
+6. Over 55
+
+> **Researcher Note:**
+> *   **Analysis:** Age Segmentation
+> *   **Logic:** Terminate if 1 or 6.
+> *   **Action:** Ensure target audience (18-55).
+
+**Q4. [Single Select]**
+Which region of Germany do you currently reside in?
+1. Baden-Württemberg
+2. Bavaria
+3. Berlin
+4. Brandenburg
+5. Bremen
+6. Hamburg
+7. Hesse
+8. Lower Saxony
+9. Mecklenburg-Vorpommern
+10. North Rhine-Westphalia
+11. Rhineland-Palatinate
+12. Saarland
+13. Saxony
+14. Saxony-Anhalt
+15. Schleswig-Holstein
+16. Thuringia
+
+> **Researcher Note:**
+> *   **Analysis:** Geographic Distribution
+> *   **Logic:** None.
+> *   **Action:** Regional preference mapping (e.g., East Frisian tea culture vs. South).
+
+**Q5. [Single Select]**
+Which of the following beverages have you consumed in the past 3 months?
+1. Coffee
+2. Carbonated Soft Drinks
+3. Tea (Hot or Iced)
+4. Fruit Juice
+5. Bottled Water
+6. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Category Penetration
+> *   **Logic:** Terminate if "Tea" is not selected.
+> *   **Action:** Filter for category users.
+
+---
+
+### SECTION 2: CATEGORY BEHAVIOR & OCCASIONS
+
+**Q6. [Single Select]**
+How often do you consume tea (hot or iced)?
+1. More than once a day
+2. Once a day
+3. 4-6 times a week
+4. 2-3 times a week
+5. Once a week
+6. Less often
+
+> **Researcher Note:**
+> *   **Analysis:** Frequency Segmentation
+> *   **Logic:** Terminate if 6 (Low incidence definition, optional).
+> *   **Action:** Define Heavy/Medium/Light users.
+
+**Q7. [Multi Select]**
+Which types of tea formats do you typically buy?
+1. Tea Bags (Standard)
+2. Tea Bags (Pyramid/Premium)
+3. Loose Leaf Tea
+4. Instant Tea Granules
+5. Ready-to-Drink (RTD) Iced Tea
+6. Tea Capsules/Pods
+7. Fresh Tea (Mint/Ginger)
+8. Others (specify)
+9. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Format Preference
+> *   **Logic:** None.
+> *   **Action:** Understand format popularity.
+
+**Q8. [Multi Select]**
+What time of day do you usually consume tea?
+1. Early morning (Breakfast)
+2. Mid-morning
+3. Lunchtime
+4. Afternoon (Kaffee und Kuchen time)
+5. Early Evening
+6. Late night (Before bed)
+7. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Day-part Analysis
+> *   **Logic:** None.
+> *   **Action:** Target marketing communications to specific times.
+
+**Q9. [Open End]**
+Thinking about your favorite tea occasion, please describe why that specific moment is important to you.
+*[FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).*
+
+> **Researcher Note:**
+> *   **Analysis:** Text Analytics / Sentiment Analysis
+> *   **Logic:** None.
+> *   **Action:** Emotional positioning and storytelling.
+
+**Q10. [Multi Select]**
+Who do you usually consume tea with?
+1. Alone
+2. With Partner/Spouse
+3. With Children
+4. With Friends/Guests
+5. With Colleagues
+6. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Social Context
+> *   **Logic:** None.
+> *   **Action:** Packaging size and communication strategy (Social vs. Solitary).
+
+---
+
+### SECTION 3: BRAND FUNNEL (AWARENESS & USAGE)
+
+**Q11. [Open End]**
+When you think of Tea brands available in Germany, which is the **first** brand that comes to your mind?
+*[FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).*
+
+> **Researcher Note:**
+> *   **Analysis:** Top of Mind (TOM) Awareness
+> *   **Logic:** None.
+> *   **Action:** Measure brand salience.
+
+**Q12. [Multi Select]**
+Which of the following tea brands are you aware of? (Select all that apply)
+1. Teekanne
+2. Meßmer
+3. Cupper
+4. Lipton
+5. Twinings
+6. Yogi Tea
+7. Pukka
+8. Goldmännchen
+9. Alnatura / DM Bio (Private Label)
+10. Ja! / Gut & Günstig (Supermarket Private Label)
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Aided Awareness
+> *   **Logic:** None.
+> *   **Action:** Competitive benchmarking.
+
+**Q13. [Multi Select]**
+Which of these brands have you **ever purchased or consumed**?
+*(Ask only for brands aware of in Q12)*
+1. Teekanne
+2. Meßmer
+3. Cupper
+4. Lipton
+5. Twinings
+6. Yogi Tea
+7. Pukka
+8. Goldmännchen
+9. Alnatura / DM Bio
+10. Ja! / Gut & Günstig
+11. Others (specify)
+12. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Trial Rate
+> *   **Logic:** Masking logic from Q12.
+> *   **Action:** Conversion funnel analysis (Awareness to Trial).
+
+**Q14. [Single Select]**
+Which one brand do you consume **most often**?
+*(Ask only for brands used in Q13)*
+1. Teekanne
+2. Meßmer
+3. Cupper
+4. Lipton
+5. Twinings
+6. Yogi Tea
+7. Pukka
+8. Goldmännchen
+9. Alnatura / DM Bio
+10. Ja! / Gut & Günstig
+11. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Market Share / Brand Loyalty
+> *   **Logic:** Masking logic from Q13.
+> *   **Action:** Identify core brand users.
+
+**Q15. [Single Select]**
+If your preferred brand (selected in Q14) was not available in the store, what would you do? (**Disruption Insight**)
+1. Buy a different brand of the same tea type
+2. Buy the same brand but a different flavor
+3. Go to another store to find it
+4. Buy nothing / Postpone purchase
+5. Buy a Private Label (Store brand) alternative
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Loyalty & Elasticity
+> *   **Logic:** Pipe in brand from Q14.
+> *   **Action:** Supply chain prioritization and loyalty assessment.
+
+---
+
+### SECTION 4: PURCHASE JOURNEY & CHANNEL
+
+**Q16. [Single Select]**
+Where do you usually purchase your tea?
+1. Supermarket (e.g., Edeka, REWE)
+2. Discounter (e.g., Aldi, Lidl)
+3. Drugstore (e.g., DM, Rossmann)
+4. Organic Store (Bio-Laden)
+5. Online (Amazon, Brand Website)
+6. Specialty Tea Shop
+7. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Channel Strategy
+> *   **Logic:** None.
+> *   **Action:** Distribution focus.
+
+**Q17. [Multi Select]**
+What sources of information do you consult before buying a new tea brand?
+1. In-store display/packaging
+2. Friends/Family recommendations
+3. Social Media (Instagram, TikTok)
+4. Brand Website
+5. Online Reviews
+6. TV Advertisements
+7. None – I decide impulsively at the shelf
+
+> **Researcher Note:**
+> *   **Analysis:** Touchpoint Analysis
+> *   **Logic:** None.
+> *   **Action:** Media mix optimization.
+
+**Q18. [Grid - Single Select]**
+**Scale:** 1 = Not at all important, 2 = Slightly important, 3 = Moderately important, 4 = Very important, 5 = Extremely important.
+How important are the following factors when choosing a tea at the shelf?
+
+| Attribute | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Price / Promotion | O | O | O | O | O |
+| Brand Familiarity | O | O | O | O | O |
+| Organic / Bio Certification | O | O | O | O | O |
+| Sustainable Packaging (Plastic-free) | O | O | O | O | O |
+| Flavor Innovation | O | O | O | O | O |
+| Health Benefits (Functional) | O | O | O | O | O |
+| Origin of Tea Leaves | O | O | O | O | O |
+| Aesthetic of the Box | O | O | O | O | O |
+| **Overall Value for Money** | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Key Driver Analysis
+> *   **Logic:** None.
+> *   **Action:** Packaging and claim prioritization.
+
+**Q19. [Single Select]**
+Thinking about the current economic situation (inflation), how has your tea buying behavior changed? (**Market Policy Change**)
+1. I buy less tea overall
+2. I switched to cheaper brands / private labels
+3. I buy only when on promotion
+4. I buy larger bulk packs to save money
+5. My behavior hasn't changed
+6. I treat myself to more expensive tea as an affordable luxury
+
+> **Researcher Note:**
+> *   **Analysis:** Price Sensitivity / Economic Impact
+> *   **Logic:** None.
+> *   **Action:** Pricing strategy and promotional planning.
+
+**Q20. [Single Select]**
+Have you purchased any tea brands that launched in the last 6 months (e.g., new Cold Brews or Functional ranges)? (**New Brand**)
+1. Yes, I actively look for new launches
+2. Yes, I tried one by chance
+3. No, but I am interested
+4. No, I stick to what I know
+
+> **Researcher Note:**
+> *   **Analysis:** Innovation Adoption
+> *   **Logic:** None.
+> *   **Action:** New Product Development (NPD) launch strategy.
+
+**Q21. [Multi Select]**
+Which of the following labels do you actively look for on tea packaging? (**Cultural Insight**)
+1. Bio / Organic (EU Leaf)
+2. Fairtrade
+3. Rainforest Alliance
+4. Vegan
+5. Carbon Neutral
+6. Plastic Free
+7. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Ethical Consumerism
+> *   **Logic:** None.
+> *   **Action:** Certification investments.
+
+**Q22. [Open End]**
+What is the biggest barrier or frustration you face when shopping for tea today?
+*[FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).*
+
+> **Researcher Note:**
+> *   **Analysis:** Pain Point Identification
+> *   **Logic:** None.
+> *   **Action:** Retail execution improvement.
+
+---
+
+### SECTION 5: MOTIVATIONS & BARRIERS
+
+**Q23. [Multi Select]**
+Why do you drink tea? (Select all that apply)
+1. To wake up / Energy boost
+2. To relax / Unwind
+3. For general health / Immunity
+4. For digestion
+5. To warm up
+6. For the taste
+7. As a social ritual
+8. Substitute for coffee
+9. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Needs Assessment
+> *   **Logic:** None.
+> *   **Action:** Positioning strategy (Functional vs. Emotional).
+
+**Q24. [Single Select]**
+Which statement best describes your attitude towards caffeine in tea?
+1. I prefer high caffeine (Black/Green/Mate) for energy
+2. I don't mind caffeine
+3. I try to limit caffeine intake later in the day
+4. I only drink caffeine-free / herbal teas
+5. I don't know which teas have caffeine
+
+> **Researcher Note:**
+> *   **Analysis:** Ingredient Awareness
+> *   **Logic:** None.
+> *   **Action:** Portfolio mix (Decaf/Herbal vs. Black).
+
+**Q25. [Grid - Single Select]**
+**Scale:** 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree.
+To what extent do you agree with the following statements?
+
+| Attribute | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Tea is a healthier alternative to coffee | O | O | O | O | O |
+| I am willing to pay more for ethical tea | O | O | O | O | O |
+| Making loose leaf tea is too much hassle | O | O | O | O | O |
+| I trust big brands more than niche brands | O | O | O | O | O |
+| I worry about pesticides in my tea | O | O | O | O | O |
+| Tea is an "old fashioned" drink | O | O | O | O | O |
+| I enjoy trying exotic flavors | O | O | O | O | O |
+| I like tea that offers specific health benefits | O | O | O | O | O |
+| **Overall, I consider myself a tea enthusiast** | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Psychographic Profiling
+> *   **Logic:** None.
+> *   **Action:** Consumer persona creation.
+
+**Q26. [Single Select]**
+How concerned are you about data privacy when a brand asks you to sign up for a newsletter or loyalty program? (**Cultural Insight: Privacy**)
+1. Very concerned - I never sign up
+2. Somewhat concerned - I rarely sign up
+3. Neutral - Depends on the benefit
+4. Not concerned - I sign up often
+
+> **Researcher Note:**
+> *   **Analysis:** Digital Engagement Barrier
+> *   **Logic:** None.
+> *   **Action:** CRM strategy adjustment.
+
+**Q27. [Multi Select]**
+Which flavors do you prefer?
+1. Classic Black (Assam, Darjeeling, Earl Grey)
+2. Green Tea
+3. Peppermint
+4. Camomile
+5. Fruit Infusions (Berry, Apple)
+6. Ginger / Lemon
+7. Chai / Spiced
+8. Herbal Blends (Fennel, Anise)
+9. Others (specify)
+
+> **Researcher Note:**
+> *   **Analysis:** Flavor Preference
+> *   **Logic:** None.
+> *   **Action:** Flavor portfolio optimization.
+
+**Q28. [Single Select]**
+Have recent controversies regarding microplastics in tea bags affected your purchasing habits? (**Reputation Risk**)
+1. Yes, I stopped using tea bags completely
+2. Yes, I switched to paper-only/biodegradable tea bag brands
+3. No, but I am worried about it
+4. No, I am not aware or do not care
+
+> **Researcher Note:**
+> *   **Analysis:** Crisis Impact
+> *   **Logic:** None.
+> *   **Action:** Packaging innovation (PLA/Paper).
+
+**Q29. [Single Select]**
+How interested would you be in a tea brand that uses AI to create a personalized tea blend based on your health data? (**Innovation Insight**)
+1. Very interested
+2. Somewhat interested
+3. Not very interested
+4. Not at all interested
+
+> **Researcher Note:**
+> *   **Analysis:** Tech Acceptance
+> *   **Logic:** None.
+> *   **Action:** Future tech roadmap.
+
+**Q30. [Open End]**
+If you could create your absolute dream tea product, what would it be? (Think about flavor, benefit, or packaging).
+*[FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).*
+
+> **Researcher Note:**
+> *   **Analysis:** Ideation / Co-creation
+> *   **Logic:** None.
+> *   **Action:** Innovation pipeline ideas.
+
+---
+
+### SECTION 6: BRAND DEEP DIVE (MOST OFTEN USED)
+
+**Q31. [Grid - Single Select]**
+**Scale:** 1 = Very Poor, 2 = Poor, 3 = Fair, 4 = Good, 5 = Excellent.
+Thinking about **[INSERT BRAND FROM Q14]**, how would you rate it on the following attributes?
+
+| Attribute | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Taste Quality | O | O | O | O | O |
+| Aroma / Smell | O | O | O | O | O |
+| Variety of Flavors Available | O | O | O | O | O |
+| Packaging Design | O | O | O | O | O |
+| Price / Affordability | O | O | O | O | O |
+| Availability in Stores | O | O | O | O | O |
+| Trustworthiness | O | O | O | O | O |
+| Sustainability Credentials | O | O | O | O | O |
+| **Overall Satisfaction** | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Performance / CSAT
+> *   **Logic:** Pipe in MOU brand.
+> *   **Action:** Brand health tracking.
+
+**Q32. [Single Select]**
+How likely are you to recommend **[INSERT BRAND FROM Q14]** to a friend or colleague?
+**Scale:** 0 = Not at all likely ... 10 = Extremely likely.
+(0-10 Scale)
+
+> **Researcher Note:**
+> *   **Analysis:** Net Promoter Score (NPS)
+> *   **Logic:** Pipe in MOU brand.
+> *   **Action:** Loyalty measurement.
+
+**Q33. [Multi Select]**
+What words would you use to describe **[INSERT BRAND FROM Q14]**?
+1. Premium
+2. Traditional
+3. Modern
+4. Healthy
+5. Artificial
+6. Cheap
+7. Trustworthy
+8. Boring
+9. Innovative
+10. Sustainable
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Imagery
+> *   **Logic:** Pipe in MOU brand.
+> *   **Action:** Brand positioning alignment.
+
+**Q34. [Single Select]**
+If **[INSERT BRAND FROM Q14]** increased its price by 10% to support fair wages for farmers, would you still buy it? (**Market Policy/Ethics**)
+1. Yes, definitely
+2. Yes, probably
+3. No, probably not
+4. No, definitely not
+
+> **Researcher Note:**
+> *   **Analysis:** Price Elasticity / Ethical Premium
+> *   **Logic:** Pipe in MOU brand.
+> *   **Action:** CSR pricing strategy.
+
+**Q35. [Single Select]**
+Does **[INSERT BRAND FROM Q14]** offer a mobile app or digital experience (e.g., QR codes for recipes)?
+1. Yes, and I use it
+2. Yes, but I don't use it
+3. No
+4. I don't know
+
+> **Researcher Note:**
+> *   **Analysis:** Digital Footprint
+> *   **Logic:** Pipe in MOU brand.
+> *   **Action:** Digital transformation audit.
+
+---
+
+### SECTION 7: COMPETITOR LANDSCAPE & INNOVATION
+
+**Q36. [Single Select]**
+Which of the following competitors do you consider the "most innovative" right now?
+1. Teekanne
+2. Meßmer
+3. Cupper
+4. Pukka
+5. Lipton
+6. Yogi Tea
+7. Start-ups / Niche Brands
+8. None of them
+
+> **Researcher Note:**
+> *   **Analysis:** Innovation Leadership
+> *   **Logic:** None.
+> *   **Action:** Competitor benchmarking.
+
+**Q37. [Grid - Single Select]**
+**Scale:** 1 = Not interested, 2 = Slightly interested, 3 = Moderately interested, 4 = Very interested, 5 = Extremely interested.
+Please rate your interest in the following new tea concepts:
+
+| Concept | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| "Sleep Well" Tea with Melatonin | O | O | O | O | O |
+| "Focus" Tea with Nootropics | O | O | O | O | O |
+| Sparkling Iced Tea (Carbonated) | O | O | O | O | O |
+| Tea concentrates (Drops for water) | O | O | O | O | O |
+| Edible Tea Bags (Zero waste) | O | O | O | O | O |
+| Probiotic Tea for Gut Health | O | O | O | O | O |
+| Alcohol-infused Tea Cocktails | O | O | O | O | O |
+| Local German-grown Tea | O | O | O | O | O |
+| **Overall Interest in Functional Teas** | O | O | O | O | O |
+
+> **Researcher Note:**
+> *   **Analysis:** Concept Testing
+> *   **Logic:** None.
+> *   **Action:** NPD Roadmap prioritization.
+
+**Q38. [Single Select]**
+**Which of these concepts (from Q37) did you like the best?**
+1. "Sleep Well" Tea
+2. "Focus" Tea
+3. Sparkling Iced Tea
+4. Tea concentrates
+5. Edible Tea Bags
+6. Probiotic Tea
+7. Alcohol-infused Tea
+8. Local German-grown Tea
+9. None of them
+
+> **Researcher Note:**
+> *   **Analysis:** Winning Concept Identification
+> *   **Logic:** Mandatory Preference Question.
+> *   **Action:** Select "Hero" concept for development.
+
+**Q39. [Single Select]**
+When buying iced tea or RTD tea, which packaging format do you prefer?
+1. Glass Bottle
+2. PET Bottle (Plastic)
+3. Aluminum Can
+4. Tetra Pak (Carton)
+5. I don't buy RTD tea
+
+> **Researcher Note:**
+> *   **Analysis:** Packaging Format
+> *   **Logic:** None.
+> *   **Action:** Supply chain packaging decisions.
+
+**Q40. [Single Select]**
+How do you perceive "Private Label" (Store Brand) teas compared to "Name Brands" (e.g., Teekanne)?
+1. Private Label is much lower quality
+2. Private Label is slightly lower quality
+3. Private Label is equal quality but cheaper
+4. Private Label is better quality
+5. I don't notice a difference
+
+> **Researcher Note:**
+> *   **Analysis:** Brand Equity vs. Private Label
+> *   **Logic:** None.
+> *   **Action:** Value proposition defense.
+
+**Q41. [Single Select]**
+If a tea brand was found to have poor labor practices in its supply chain, how would you react? (**Reputation Risk**)
+1. Boycott the brand immediately and permanently
+2. Stop buying until they fix the issue
+3. Feel bad but likely continue buying if it's my favorite
+4. Ignore the news
+
+> **Researcher Note:**
+> *   **Analysis:** Ethical Sensitivity
+> *   **Logic:** None.
+> *   **Action:** Risk management strategy.
+
+**Q42. [Open End]**
+What is one thing tea brands could do to make your life easier or better?
+*[FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).*
+
+> **Researcher Note:**
+> *   **Analysis:** Unmet Needs
+> *   **Logic:** None.
+> *   **Action:** Service/Product design.
+
+---
+
+### SECTION 8: LIFESTYLE & CLASSIFICATION
+
+**Q43. [Single Select]**
+Which device are you currently using to take this survey? (**Device Context**)
+1. Desktop / Laptop
+2. Smartphone
+3. Tablet
+
+> **Researcher Note:**
+> *   **Analysis:** Technical Quality Control
+> *   **Logic:** Auto-detect if possible, otherwise ask.
+> *   **Action:** UX optimization.
+
+**Q44. [Multi Select]**
+Which of the following other health/wellness activities do you participate in?
+1. Yoga / Pilates
+2. Gym / Fitness
+3. Taking Vitamins/Supplements
+4. Meditation / Mindfulness
+5. Vegan / Vegetarian Diet
+6. None of the above
+
+> **Researcher Note:**
+> *   **Analysis:** Lifestyle Correlation
+> *   **Logic:** None.
+> *   **Action:** Partnership/Sponsorship opportunities.
+
+**Q45. [Single Select]**
+What is your employment status?
+1. Employed Full-time
+2. Employed Part-time
+3. Student
+4. Homemaker
+5. Retired
+6. Unemployed
+7. Prefer not to say
+
+> **Researcher Note:**
+> *   **Analysis:** Socio-economic Classification
+> *   **Logic:** None.
+> *   **Action:** Demographic profiling.
+
+**Q46. [Single Select]**
+What is the size of your household (including yourself)?
+1. 1 person
+2. 2 people
+3. 3 people
+4. 4 people
+5. 5 or more people
+
+> **Researcher Note:**
+> *   **Analysis:** Consumption Volume Potential
+> *   **Logic:** None.
+> *   **Action:** Pack size strategy.
+
+**Q47. [Single Select]**
+Do you have children under the age of 18 living in your household?
+1. Yes
+2. No
+
+> **Researcher Note:**
+> *   **Analysis:** Family Targeting
+> *   **Logic:** None.
+> *   **Action:** Kids tea/Family pack targeting.
+
+**Q48. [Single Select]**
+What is your monthly net household income?
+1. Under €1,500
+2. €1,500 - €2,499
+3. €2,500 - €3,499
+4. €3,500 - €4,499
+5. €4,500 or more
+6. Prefer not to say
+
+> **Researcher Note:**
+> *   **Analysis:** Purchasing Power
+> *   **Logic:** None.
+> *   **Action:** Premium vs. Mass market segmentation.
+
+**Q49. [Single Select]**
+Who is the primary grocery shopper in your household?
+1. Me
+2. My partner
+3. Shared responsibility
+4. Someone else
+
+> **Researcher Note:**
+> *   **Analysis:** Decision Maker Verification
+> *   **Logic:** None.
+> *   **Action:** Ensure we surveyed the buyer.
+
+**Q50. [Open End]**
+Finally, is there anything else you would like to tell us about your tea drinking habits or preferences that we haven't asked?
+*[FRAUD CHECK] check for gibberish, repeated characters, or very short responses (less than 3 words).*
+
+> **Researcher Note:**
+> *   **Analysis:** Catch-all Qualitative Data
+> *   **Logic:** None.
+> *   **Action:** Identify missed trends.
+
+---
+
+**CLOSING**
+**THANK YOU PAGE**
+"Thank you very much for your time and valuable insights. Your responses have been successfully recorded. You may now close this window."`
+        };
+
+        // Tab Functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active from all
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active to clicked
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Render Markdown Content
+        document.addEventListener('DOMContentLoaded', function() {
+            Object.keys(questionnaireData).forEach(country => {
+                const contentElement = document.getElementById(`${country}-content`);
+                if (contentElement) {
+                    contentElement.innerHTML = marked.parse(questionnaireData[country]);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
